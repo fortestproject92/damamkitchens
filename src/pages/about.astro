@@ -3,97 +3,52 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingCTA from '../components/FloatingCTA.astro';
-import IdentityCard from '../components/IdentityCard.astro';
+import { google } from '../data/google';
+
+const facts = [
+  { ar: 'من نحن؟', en: 'Who are we?', textAr: 'فني مطابخ الدمام، فريق لصيانة المطابخ وفكها وتركيبها في الدمام والمنطقة الشرقية.', textEn: 'Dammam Kitchen Technician: a team that repairs, dismantles and installs kitchens in Dammam and the Eastern Province.' },
+  { ar: 'ماذا نعمل؟', en: 'What do we do?', textAr: 'إصلاح الأبواب والمفصلات والأدراج، تعديل الدواليب، تغيير الرخام والأحواض، تركيب الشفاطات، ونقل المطابخ وتركيبها.', textEn: 'Doors, hinges and drawers, cabinet changes, countertops and sinks, hoods, and moving and fitting kitchens.' },
+  { ar: 'ما أنواع المطابخ؟', en: 'Which kitchens?', textAr: 'الألمنيوم والخشب وMDF والصاج، ومطابخ إيكيا والمطابخ الجاهزة.', textEn: 'Aluminum, wood, MDF and sheet metal, plus IKEA and ready-made kitchens.' },
+  { ar: 'أين نصل؟', en: 'Where do we work?', textAr: 'أحياء الدمام، والخبر والظهران والقطيف وسيهات وعنك والجبيل.', textEn: 'Dammam districts, Khobar, Dhahran, Qatif, Saihat, Anak and Jubail.' },
+];
+const ratingAr = `${google.rating} من ${google.count} تقييمًا على خرائط جوجل حتى ${google.asOfAr}.`;
+const ratingEn = `${google.rating} from ${google.count} Google Maps reviews as of ${google.asOfEn}.`;
 ---
 
 <Layout
-  title="من نحن | فني مطابخ وصيانة مطابخ بالدمام والشرقية"
-  description="تعرف على خبرتنا الممتدة في صيانة، فك، تركيب، وتعديل مطابخ الألمنيوم والخشب والرخام بالدمام والمنطقة الشرقية. أمانة ودقة وأفضل قطع الغيار 0552854516."
+  title="من نحن | فني مطابخ الدمام"
+  description="فني مطابخ الدمام: صيانة المطابخ وفكها وتركيبها، تعديل الدواليب، وتغيير الرخام والمفصلات في الدمام والخبر والقطيف والجبيل. 0552854516"
   page="about"
-  ogImage="/img/kitchen-maintenance-technician-dammam-1400.jpg"
+  ogImage="/img/kitchen-work-07-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={788}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
-  <section class="page-hero" style="background-image: url('/img/kitchen-maintenance-technician-dammam-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-07-900.webp');">
     <div class="container">
-      <h1 data-ar="من نحن - فني مطابخ وصيانة مطابخ الدمام" data-en="About Us - Dammam Kitchen Maintenance">من نحن - فني مطابخ وصيانة مطابخ الدمام</h1>
-      <p data-ar="رواد صيانة، فك وتركيب، وتعديل المطابخ وتصليح المفصلات والسحابات في الدمام والمنطقة الشرقية بأعلى معايير الإتقان المهني." data-en="Pioneers in kitchen maintenance, moving, resizing, hinge, and drawer repairs in Dammam and Eastern Province with top craftsmanship standards.">
-        رواد صيانة، فك وتركيب، وتعديل المطابخ وتصليح المفصلات والسحابات في الدمام والمنطقة الشرقية بأعلى معايير الإتقان المهني.
-      </p>
+      <h1 data-ar="فني مطابخ الدمام" data-en="Dammam Kitchen Technician">فني مطابخ الدمام</h1>
     </div>
   </section>
 
-  <!-- STORY SECTION WITH REAL WORK PHOTO -->
   <section class="section">
-    <div class="container">
-      <div class="grid-2 story-grid">
-        <div class="story-content">
-          <span class="badge" data-ar="قصة نجاحنا" data-en="Our Story">قصة نجاحنا</span>
-          <h2 class="section-title" data-ar="خبرة ممتدة في خدمة منازل الدمام والشرقية" data-en="Extensive Experience Serving Dammam Homes">خبرة ممتدة في خدمة منازل الدمام والشرقية</h2>
-          <p data-ar="انطلقنا كفريق فني متخصص بعد ملاحظة المعاناة المستمرة التي تواجهها الأسر مع تلف مفصلات المطابخ، ارتخاء أبواب الخزائن، وسقوط السحابات. هدفنا الأساسي كان ولا يزال تقديم خدمة صيانة منزلية فورية تعيد لمطبخك رونقه واستقراره دون الحاجة لدفع مبالغ باهظة في تفصيل مطبخ جديد." data-en="We established as a specialized technical team addressing common kitchen issues: loose hinges, sagging doors, and jammed drawers. Our core mission is delivering rapid in-home repairs that restore kitchen stability without unnecessary costly replacements.">
-            انطلقنا كفريق فني متخصص بعد ملاحظة المعاناة المستمرة التي تواجهها الأسر مع تلف مفصلات المطابخ، ارتخاء أبواب الخزائن، وسقوط السحابات. هدفنا الأساسي كان ولا يزال تقديم خدمة صيانة منزلية فورية تعيد لمطبخك رونقه واستقراره دون الحاجة لدفع مبالغ باهظة في تفصيل مطبخ جديد.
-          </p>
-          <p data-ar="على مدار أكثر من عقد من الزمان، صلحنا مئات المطابخ في مختلف أحياء الدمام والخبر والظهران، واكتسبنا ثقة عملائنا بفضل الشفافية التامة، احترام المواعيد، واستخدام أفضل قطع الغيار الإيطالية والألمانية." data-en="For over a decade, we have repaired hundreds of kitchens across Dammam, Khobar, and Dhahran, earning client trust through absolute transparency, punctuality, and top-tier Italian & German hardware.">
-            على مدار أكثر من عقد من الزمان، صلحنا مئات المطابخ في مختلف أحياء الدمام والخبر والظهران، واكتسبنا ثقة عملائنا بفضل الشفافية التامة، احترام المواعيد، واستخدام أفضل قطع الغيار الإيطالية والألمانية.
-          </p>
-          <div class="story-actions">
-            <a href="https://wa.me/966552854516?text=مرحباً، أود حجز فني صيانة مطابخ" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-              <span>💬</span>
-              <span data-ar="تواصل معنا عبر واتساب" data-en="Contact Us via WhatsApp">تواصل معنا عبر واتساب</span>
-            </a>
+    <div class="container about-grid">
+      <div>
+        {facts.map((x) => (
+          <div class="fact">
+            <h2 data-ar={x.ar} data-en={x.en}>{x.ar}</h2>
+            <p data-ar={x.textAr} data-en={x.textEn}>{x.textAr}</p>
           </div>
-        </div>
-
-        <div class="story-media-wrap">
-          <picture>
-            <source type="image/webp" srcset="/img/kitchen-maintenance-technician-dammam-1400.webp 1400w, /img/kitchen-maintenance-technician-dammam-900.webp 900w, /img/kitchen-maintenance-technician-dammam-600.webp 600w, /img/kitchen-maintenance-technician-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 600px" />
-            <img src="/img/kitchen-maintenance-technician-dammam-900.jpg" srcset="/img/kitchen-maintenance-technician-dammam-1400.jpg 1400w, /img/kitchen-maintenance-technician-dammam-900.jpg 900w, /img/kitchen-maintenance-technician-dammam-600.jpg 600w, /img/kitchen-maintenance-technician-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 600px" alt="فني صيانة مطابخ بالدمام" class="story-photo card" width="600" height="338" loading="lazy" decoding="async" />
-          </picture>
+        ))}
+        <div class="fact">
+          <h2 data-ar="كيف يقيّمنا العملاء؟" data-en="How do customers rate us?">كيف يقيّمنا العملاء؟</h2>
+          <p><span data-ar={ratingAr} data-en={ratingEn}>{ratingAr}</span> <a href="/testimonials/" data-ar="شاهد التقييمات" data-en="See the reviews">شاهد التقييمات</a></p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- PILLARS & VALUES -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-ar="أهم ركائز وقيم عملنا" data-en="Our Core Pillars & Values">أهم ركائز وقيم عملنا</h2>
-        <p class="section-subtitle" data-ar="معايير ثابتة نلتزم بها مع كل عميل في كافة مراحل الصيانة" data-en="Consistent standards we strictly adhere to across every repair job">معايير ثابتة نلتزم بها مع كل عميل في كافة مراحل الصيانة</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card val-card">
-          <div class="val-icon">🎯</div>
-          <h3 data-ar="التشخيص الفني الدقيق" data-en="Accurate Diagnosis">التشخيص الفني الدقيق</h3>
-          <p data-ar="نحدد العطل الجذري سواء كان تلفاً بالخشب، تآكلاً بالمفصلة، أو ارتخاءً بالقواعد، ونقدم حلاً نهائياً لا يتكرر." data-en="Identifying root issues whether substrate fatigue, hinge corrosion, or base looseness, delivering a permanent fix.">نحدد العطل الجذري سواء كان تلفاً بالخشب، تآكلاً بالمفصلة، أو ارتخاءً بالقواعد، ونقدم حلاً نهائياً لا يتكرر.</p>
-        </div>
-
-        <div class="card val-card">
-          <div class="val-icon">🔩</div>
-          <h3 data-ar="قطع غيار هيدروليك أصلية" data-en="Original Spare Hinges">قطع غيار هيدروليك أصلية</h3>
-          <p data-ar="نوفر أجود أنواع المفصلات والسكك الإيطالية والألمانية المقاومة للرطوبة والمصممة للخدمة الشاقة لسنوات." data-en="Supplying top European rust-proof hydraulic hinges and heavy-duty ball-bearing rails engineered to last.">نوفر أجود أنواع المفصلات والسكك الإيطالية والألمانية المقاومة للرطوبة والمصممة للخدمة الشاقة لسنوات.</p>
-        </div>
-
-        <div class="card val-card">
-          <div class="val-icon">⚡</div>
-          <h3 data-ar="سرعة التجاوب والالتزام" data-en="Prompt Response">سرعة التجاوب والالتزام</h3>
-          <p data-ar="حضور فوري لموقعك في الدمام ومناطق الشرقية من 7 صباحاً وحتى 2 بعد منتصف الليل مع ضمان إتقان ونظافة تامة." data-en="Immediate arrival across Dammam and Eastern Province daily from 7 AM to 2 AM with guaranteed clean work.">حضور فوري لموقعك في الدمام ومناطق الشرقية من 7 صباحاً وحتى 2 بعد منتصف الليل مع ضمان إتقان ونظافة تامة.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIGITAL BUSINESS CARD -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-ar="بيانات الفني الرسمية" data-en="Official Technician Credentials">بيانات الفني الرسمية</h2>
-        <p class="section-subtitle" data-ar="تواصل مباشر وسريع دون وسطاء مع فني صيانة مطابخ الدمام" data-en="Direct communication with Dammam kitchen technician without middlemen">تواصل مباشر وسريع دون وسطاء مع فني صيانة مطابخ الدمام</p>
-      </div>
-      <IdentityCard />
+      <picture>
+        <source type="image/webp" srcset="/img/kitchen-work-07-1400.webp 1400w, /img/kitchen-work-07-900.webp 900w, /img/kitchen-work-07-600.webp 600w, /img/kitchen-work-07-400.webp 400w" sizes="(max-width: 900px) 92vw, 540px" />
+        <img src="/img/kitchen-work-07-900.jpg" alt="مطبخ رمادي فاتح بموقد غاز وشفاط أثناء التركيب" class="about-photo" width="900" height="541" loading="lazy" decoding="async" />
+      </picture>
     </div>
   </section>
 
@@ -102,62 +57,14 @@ import IdentityCard from '../components/IdentityCard.astro';
 </Layout>
 
 <style>
-.story-grid {
-  align-items: center;
-  gap: 3rem;
-}
-
-.story-content p {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.8;
-  margin-bottom: 1.25rem;
-  text-align: start;
-}
-
-.story-actions {
-  margin-top: 2rem;
-}
-
-.story-media-wrap {
-  border-radius: var(--border-radius-xl);
-  overflow: hidden;
-}
-
-.story-photo {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  padding: 0;
-  display: block;
-}
-
-.val-card {
-  text-align: center;
-}
-
-.val-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.val-card h3 {
-  color: var(--color-secondary);
-  margin-bottom: 0.75rem;
-}
-
-[data-theme="dark"] .val-card h3 {
-  color: var(--color-accent);
-}
-
-.val-card p {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  font-size: 0.95rem;
-}
-
-@media (max-width: 768px) {
-  .story-content p { text-align: center; }
-  .story-actions { text-align: center; }
-}
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
+.about-photo { width: 100%; height: auto; border-radius: var(--border-radius-lg); }
+.fact { padding-bottom: 1.4rem; }
+.fact h2 { font-size: 1.3rem; color: var(--color-secondary); margin-bottom: 0.3rem; }
+:global([data-theme="dark"]) .fact h2 { color: var(--color-accent); }
+.fact p { color: var(--text-secondary); line-height: 1.85; }
+.fact a { color: var(--color-primary-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 0.3em; }
+:global([data-theme="dark"]) .fact a { color: var(--color-accent); }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 768px) { .fact h2, .fact p { text-align: start; } }
 </style>

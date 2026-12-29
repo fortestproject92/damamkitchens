@@ -4,23 +4,23 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingCTA from '../../components/FloatingCTA.astro';
 
-const siteUrl = 'https://www.damamkitchens.com';
+const siteUrl = 'https://damamkitchens.com';
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "نقل المطبخ: قائمة الفحص التي تفرق بين نجاح وكارثة",
   "description": "المطبخ الذي يُفكّ بلا خطة يُعاد تجميعه على الحدس. والحدس لا يعيد شبكة مطبخ إلى استقامتها.",
-  "image": [siteUrl + "/img/kitchen-project-04-1400.jpg"],
+  "image": [siteUrl + "/img/kitchen-work-07-1400.jpg"],
   "datePublished": "2026-11-06",
   "dateModified": "2026-11-06",
   "author": {
     "@type": "Organization",
-    "name": "فني مطابخ وصيانة مطابخ بالدمام",
+    "name": "فني مطابخ الدمام",
     "url": siteUrl
   },
   "publisher": {
     "@type": "Organization",
-    "name": "فني مطابخ وصيانة مطابخ بالدمام",
+    "name": "فني مطابخ الدمام",
     "logo": { "@type": "ImageObject", "url": siteUrl + "/img/logo-mark-360.jpg" }
   },
   "mainEntityOfPage": { "@type": "WebPage", "@id": siteUrl + "/blog/kitchen-moving-checklist/" },
@@ -61,12 +61,12 @@ const faqSchema = {
 ---
 
 <Layout
-  title="قائمة فحص قبل نقل مطبخك — ما يجب أن تفعله قبل يوم الانتقال | صيانة مطابخ الدمام"
-  description="المطبخ الذي يُفكّ بلا خطة يُعاد تجميعه على الحدس. والحدس لا يعيد شبكة مطبخ إلى استقامتها."
+  title="قائمة فحص قبل نقل المطبخ إلى بيت جديد"
+  description="ما الذي تفعله قبل يوم نقل المطبخ؟ ترقيم القطع، قياس المكان الجديد، وتجهيز السباكة والغاز، حتى يعود مطبخك مستقيمًا كما كان."
   page="blog"
-  ogImage="/img/kitchen-project-04-1400.jpg"
+  ogImage="/img/kitchen-work-07-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={1400}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
@@ -74,7 +74,7 @@ const faqSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <section class="page-hero" style="background-image: url('/img/kitchen-project-04-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-07-900.webp');">
     <div class="container">
       <nav class="crumbs" aria-label="مسار التنقل">
         <a href="/">الرئيسية</a> / <a href="/blog/">المدونة</a> / <span>دليل الصيانة</span>
@@ -88,13 +88,13 @@ const faqSchema = {
     <div class="container article-wrap">
       <div class="art-meta-bar">
         <span class="badge">دليل الصيانة</span>
-        <span>📅 2026-11-06RA</span>
+        <span>📅 2026-11-06</span>
         <span>⏱️ قراءة 5 دقائق</span>
       </div>
 
       <div class="art-body">
                 <p>نقل المطبخ هو العملية الأكثر خطورة في حياة أي مطبخ. ليس لأن الفك صعب — بل لأن كل قرار خاطئ في مرحلة الفك يظهر بعد أسابيع في مرحلة التركيب، حيث تكون تكلفة التصحيح أعلى بكثير.</p>
-        <p>بنينا هذه القائمة من مئات عمليات الفك والتركيب في الدمام. هي ليست نظرية — كل بند منها يقابل خطأً رأيناه يتكرر.</p>
+        <p>كل بند في هذه القائمة يقابل خطأً يتكرر عند نقل المطابخ.</p>
         <h2>قبل ثلاثة أسابيع: القياس</h2>
         <p>قِس المطبخ الجديد قبل أن تلمس المطبخ القديم. تحتاج إلى: طول الجدار، ارتفاعه، عرض الفتحة، موقع الأعمدة، موقع مواسير الماء والغاز والكهرباء، وميل الأرضية.</p>
         <p>المقارنة بين هذين الرقمين تحدد مسبقًا ما يحتاج تعديلًا. إذا كان الجدار الجديد أقصر بعشرة سنتيمترات، فأنت تحتاج قرارًا قبل يوم النقل: تقصير وحدة، أم إضافة تعبئة، أم تغيير التوزيع.</p>
@@ -131,7 +131,7 @@ const faqSchema = {
 
       <div class="art-cta">
         <h2>مطبخك يعاني من نفس المشكلة؟</h2>
-        <p>أرسل صورة على واتساب، وسنخبرك بالسبب المحتمل والتكلفة قبل الحضور. الفحص الهاتفي مجاني.</p>
+        <p>أرسل صورة على واتساب ونتفق على الموعد.</p>
         <div class="cta-btns">
           <a href="tel:+966552854516" class="btn btn-primary btn-lg">📞 0552854516</a>
           <a href="https://wa.me/966552854516?text=مرحباً، قرأت مقال نقل المطبخ: قائمة الفحص التي تفرق بين نجاح وكارثة وأود استشارة" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
@@ -141,15 +141,15 @@ const faqSchema = {
       <div class="faq-list">
         <h2>أسئلة مرتبطة</h2>
                 <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">هل يستحق نقل المطبخ أم تفصيل جديد أفضل؟</button>
+          <h3 class="faq-q">هل يستحق نقل المطبخ أم تفصيل جديد أفضل؟</h3>
           <div class="faq-a"><p>إذا كان المطبخ أقل من عشر سنوات وفي حالة جيدة، فنقله يستحق. أما إذا كان قد بدأ في التفتت، فتكاليف النقل والتعديل قد تقترب من تكلفة التفصيل في المكان الجديد.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">هل يمكن نقل مطبخ إيكيا؟</button>
+          <h3 class="faq-q">هل يمكن نقل مطبخ إيكيا؟</h3>
           <div class="faq-a"><p>نعم، لكن نظام إيكيا يعتمد على قضيب تعليق يحتاج إعادة تركيب دقيقة. القطع تُنقل بأمان لكن إعادة التجميع تحتاج فنيًا يعرف النظام.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">كم يستغرق نقل مطبخ متوسط؟</button>
+          <h3 class="faq-q">كم يستغرق نقل مطبخ متوسط؟</h3>
           <div class="faq-a"><p>يوم للفك والنقل ويوم للتركيب، إضافة إلى نصف يوم إن احتاج الأمر تعديل مقاسات.</p></div>
         </div>
       </div>
@@ -179,40 +179,36 @@ const faqSchema = {
 .art-meta-bar { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-color); font-size: .9rem; color: var(--text-muted); }
 
 .art-body h2 { font-size: 1.45rem; margin: 2.4rem 0 .9rem; color: var(--color-secondary); }
-[data-theme="dark"] .art-body h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .art-body h2 { color: var(--color-accent); }
 .art-body p { color: var(--text-secondary); line-height: 1.95; font-size: 1.06rem; margin-bottom: 1.3rem; text-align: start; }
 .art-body ul { margin: 0 0 1.5rem; padding-inline-start: 1.5rem; }
 .art-body li { color: var(--text-secondary); line-height: 1.85; margin-bottom: .65rem; }
 
 .takeaways-box { background: var(--bg-section-alt); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); padding: 1.8rem 2rem; margin: 2.5rem 0; }
 .takeaways-box h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--color-secondary); }
-[data-theme="dark"] .takeaways-box h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .takeaways-box h2 { color: var(--color-accent); }
 .takeaways-box ul { list-style: none; padding: 0; margin: 0; }
 .takeaways-box li { position: relative; padding-inline-start: 1.9rem; margin-bottom: .8rem; color: var(--text-secondary); line-height: 1.7; }
 .takeaways-box li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--color-primary); color: #fff; display: grid; place-items: center; font-size: .72rem; font-weight: 900; }
 
 .art-cta { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-xl); padding: 2.2rem; margin: 2.5rem 0; text-align: center; }
 .art-cta h2 { font-size: 1.35rem; margin-bottom: .7rem; color: var(--color-secondary); }
-[data-theme="dark"] .art-cta h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .art-cta h2 { color: var(--color-accent); }
 .art-cta p { color: var(--text-secondary); margin-bottom: 1.4rem; line-height: 1.7; }
 .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
 .faq-list h2 { font-size: 1.4rem; margin-bottom: 1.2rem; color: var(--color-secondary); }
-[data-theme="dark"] .faq-list h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .faq-list h2 { color: var(--color-accent); }
 .faq-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius); margin-bottom: .8rem; overflow: hidden; }
-.faq-q { width: 100%; text-align: start; background: none; border: 0; padding: 1.1rem 1.25rem; font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--text-primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.faq-q::after { content: "+"; font-size: 1.4rem; color: var(--color-primary); flex-shrink: 0; transition: transform .3s; }
-.faq-item.open .faq-q::after { transform: rotate(45deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-.faq-item.open .faq-a { max-height: 500px; }
+.faq-q { padding: 1.1rem 1.3rem .4rem; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
 .faq-a p { padding: 0 1.25rem 1.15rem; color: var(--text-secondary); line-height: 1.85; margin: 0; }
 
 .related { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
 .related h2 { font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--color-secondary); }
-[data-theme="dark"] .related h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .related h2 { color: var(--color-accent); }
 .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
 .related-grid a { display: block; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.1rem 1.25rem; text-decoration: none; color: var(--text-primary); font-weight: 600; font-size: .95rem; line-height: 1.6; transition: var(--transition); }
-.related-grid a:hover { border-color: var(--color-primary); transform: translateY(-2px); }
+.related-grid a:hover { border-color: var(--color-primary); }
 
 @media (max-width: 768px) {
   .art-body p { text-align: center; }
@@ -220,14 +216,3 @@ const faqSchema = {
 }
 </style>
 
-<script>
-  document.querySelectorAll('.faq-q').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const open = item.classList.contains('open');
-      item.parentElement.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
-      if (!open) item.classList.add('open');
-      btn.setAttribute('aria-expanded', String(!open));
-    });
-  });
-</script>

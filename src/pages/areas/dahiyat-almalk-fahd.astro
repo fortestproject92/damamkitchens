@@ -3,9 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingCTA from '../../components/FloatingCTA.astro';
-import IdentityCard from '../../components/IdentityCard.astro';
 
-const siteUrl = 'https://www.damamkitchens.com';
+const siteUrl = 'https://damamkitchens.com';
 const areaSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -19,7 +18,7 @@ const areaSchema = {
   },
   "provider": {
     "@type": "HomeAndConstructionBusiness",
-    "name": "فني مطابخ وصيانة مطابخ بالدمام",
+    "name": "فني مطابخ الدمام",
     "telephone": "+966552854516",
     "url": siteUrl,
     "image": siteUrl + "/img/logo-mark-360.jpg"
@@ -39,32 +38,33 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-  title="صيانة وتفصيل وتركيب مطابخ ضاحية الملك فهد بالدمام | فني مطابخ ضاحية الملك فهد"
-  description="فني مطابخ في ضاحية الملك فهد بالدمام: صيانة، فك وتركيب، تفصيل على المقاس، مفصلات هيدروليك، ورخام مطابخ. تغطية طريق الملك فهد الشمالي يوميًا 7ص-2ص. 0552854516"
+  title="فني مطابخ ضاحية الملك فهد بالدمام | صيانة وفك وتركيب"
+  description="فني مطابخ في ضاحية الملك فهد بالدمام: إصلاح المفصلات والأدراج، فك وتركيب، تعديل الدواليب وتغيير الرخام. يوميًا من 7 صباحًا حتى 2 بعد منتصف الليل. 0552854516"
   page="areas"
-  ogImage="/img/kitchen-project-08-1400.jpg"
+  ogImage="/img/kitchen-work-08-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={1400}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
   <script type="application/ld+json" set:html={JSON.stringify(areaSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <section class="page-hero" style="background-image: url('/img/kitchen-project-08-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-08-900.webp');">
     <div class="container">
       <nav class="crumbs" aria-label="مسار التنقل">
         <a href="/">الرئيسية</a> / <a href="/areas/">أحياء الدمام</a> / <span>ضاحية الملك فهد</span>
       </nav>
-      <h1>صيانة وتفصيل وتركيب مطابخ ضاحية الملك فهد</h1>
-      <p>فني مطابخ يغطي ضاحية الملك فهد والقرى المجاورة، من ضاحية حديثة بأراضٍ واسعة وفلل جديدة، مطابخ تُفصَّل من الصفر </p>
+      <h1>فني مطابخ ضاحية الملك فهد بالدمام</h1>
+      <p>صيانة وفك وتركيب وتعديل المطابخ في ضاحية الملك فهد والأحياء المجاورة، يوميًا من 7 صباحًا حتى 2 بعد منتصف الليل.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container prose">
-      <p>ضاحية الملك فهد من أحياء الدمام التي تختلف فيها احتياجات المطبخ عن بقية المدينة. ضاحية حديثة بأراضٍ واسعة وفلل جديدة، مطابخ تُفصَّل من الصفر غالبًا. هذا الاختلاف ليس تفصيلًا شكليًا — هو ما يحدد أي الأعطال تظهر أولًا، وأي قطع الغيار تصلح، وكيف يجب أن يكون التركيب.</p>
-      <p>فلل جديدة قيد التسليم أو حديثة في ضاحية الملك فهد يعني أن معظم المطابخ التي نصلحها هنا لها نمط متكرر من المشكلات. أهمها: المطابخ الجديدة تُفصَّل مع البناء، وأكثر ما يُخطئ فيه هو تثبيت الوحدات قبل استقرار الجدران واللياسة تمامًا، فتظهر شروخ وانفصالات بعد سنة.</p>
+      <h2>ما أكثر عطل في مطابخ ضاحية الملك فهد؟</h2>
+      <p>المطابخ الجديدة تُفصَّل مع البناء، وأكثر ما يُخطئ فيه هو تثبيت الوحدات قبل استقرار الجدران واللياسة تمامًا، فتظهر شروخ وانفصالات بعد سنة.</p>
+      <h2>كيف نتعامل معه؟</h2>
       <p>ننصح بتأجيل التثبيت النهائي للوحدات حتى يجف الجدار تمامًا. التركيب على جدار رطب يعني انفصال الشريط بعد أشهر.</p>
     </div>
   </section>
@@ -73,7 +73,7 @@ const breadcrumbSchema = {
     <div class="container">
       <div class="grid-2 split">
         <div>
-          <h2 class="section-title">ما نقدمه في ضاحية الملك فهد</h2>
+          <h2 class="section-title">ماذا نصلح في ضاحية الملك فهد؟</h2>
           <ul class="checklist">
             <li>صيانة مطابخ الألمنيوم والخشب و MDF داخل المنزل</li>
             <li>استبدال المفصلات الهيدروليكية وضبط زوايا الأبواب</li>
@@ -84,13 +84,13 @@ const breadcrumbSchema = {
             <li>تركيب وصيانة مطابخ إيكيا والأنظمة الجاهزة</li>
           </ul>
           <p style="margin-top:1.5rem;color:var(--text-secondary);line-height:1.8">
-            نصل إلى ضاحية الملك فهد يوميًا من الساعة 7 صباحًا حتى 2 بعد منتصف الليل، ولا نطلب عربونًا قبل المعاينة.
+            نصل إلى ضاحية الملك فهد يوميًا من الساعة 7 صباحًا حتى 2 بعد منتصف الليل.
           </p>
         </div>
         <div class="split-media">
           <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-08-1400.webp 1400w, /img/kitchen-project-08-900.webp 900w, /img/kitchen-project-08-600.webp 600w, /img/kitchen-project-08-400.webp 400w" sizes="(max-width: 640px) 92vw, 46vw" />
-            <img src="/img/kitchen-project-08-900.jpg" srcset="/img/kitchen-project-08-1400.jpg 1400w, /img/kitchen-project-08-900.jpg 900w, /img/kitchen-project-08-600.jpg 600w, /img/kitchen-project-08-400.jpg 400w" sizes="(max-width: 640px) 92vw, 46vw" alt="مطبخ منفذ في ضاحية الملك فهد بالدمام" width="600" height="600" loading="lazy" decoding="async" class="split-img card" />
+            <source type="image/webp" srcset="/img/kitchen-work-08-1400.webp 1400w, /img/kitchen-work-08-900.webp 900w, /img/kitchen-work-08-600.webp 600w, /img/kitchen-work-08-400.webp 400w" sizes="(max-width: 640px) 92vw, 46vw" />
+            <img src="/img/kitchen-work-08-900.jpg" srcset="/img/kitchen-work-08-1400.jpg 1400w, /img/kitchen-work-08-900.jpg 900w, /img/kitchen-work-08-600.jpg 600w, /img/kitchen-work-08-400.jpg 400w" sizes="(max-width: 640px) 92vw, 46vw" alt="مطبخ رمادي بفرن وميكروويف مدمجين داخل الدولاب" width="600" height="361" loading="lazy" decoding="async" class="split-img card" />
           </picture>
         </div>
       </div>
@@ -101,12 +101,11 @@ const breadcrumbSchema = {
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">أقرب الأحياء إليك</h2>
-        <p class="section-subtitle">نغطي ضاحية الملك فهد وكل الأحياء المجاورة بنفس سرعة الاستجابة.</p>
       </div>
       <div class="area-chips">
-        <a href="/areas/almuraikabat/">حي المراكبات</a>
+        <a href="/areas/almuraikabat/">حي المريكبات</a>
         <a href="/areas/altuba/">حي طيبة</a>
-        <a href="/areas/alarid/">حي العارض</a>
+        <a href="/areas/alnoor/">حي النور</a>
         <a href="/areas/">كل أحياء الدمام</a>
       </div>
     </div>
@@ -116,7 +115,7 @@ const breadcrumbSchema = {
     <div class="container">
       <div class="cta-box">
         <h2>تحتاج فني مطابخ في ضاحية الملك فهد؟</h2>
-        <p>أرسل صورة للعطل على واتساب وسنخبرك بالسبب المتوقع والتكلفة قبل الحضور.</p>
+        <p>أرسل صورة العطل على واتساب ونتفق على الموعد.</p>
         <div class="cta-btns">
           <a href="tel:+966552854516" class="btn btn-primary btn-lg">📞 0552854516</a>
           <a href="https://wa.me/966552854516?text=مرحباً، أحتاج فني مطابخ في ضاحية الملك فهد بالدمام" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
@@ -124,8 +123,6 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
-
-  <IdentityCard />
   <FloatingCTA />
   <Footer slot="footer" />
 </Layout>
@@ -136,6 +133,8 @@ const breadcrumbSchema = {
 .crumbs span { color: #fff; font-weight: 700; }
 
 .prose { max-width: 840px; margin: 0 auto; }
+.prose h2 { font-size: 1.4rem; color: var(--color-secondary); margin: 0 0 .6rem; }
+:global([data-theme="dark"]) .prose h2 { color: var(--color-accent); }
 .prose p { color: var(--text-secondary); line-height: 1.95; font-size: 1.06rem; margin-bottom: 1.4rem; text-align: start; }
 
 .split { align-items: center; gap: 2.5rem; }
@@ -147,11 +146,11 @@ const breadcrumbSchema = {
 
 .area-chips { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 .area-chips a { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); padding: .7rem 1.3rem; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: .92rem; transition: var(--transition); }
-.area-chips a:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); transform: translateY(-2px); }
+.area-chips a:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
 
 .cta-box { background: var(--bg-section-alt); border-radius: var(--border-radius-xl); padding: 3rem 2rem; text-align: center; border: 1px solid var(--border-color); }
 .cta-box h2 { font-size: 1.7rem; margin-bottom: .8rem; color: var(--color-secondary); }
-[data-theme="dark"] .cta-box h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .cta-box h2 { color: var(--color-accent); }
 .cta-box p { color: var(--text-secondary); margin-bottom: 1.6rem; line-height: 1.7; }
 .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 

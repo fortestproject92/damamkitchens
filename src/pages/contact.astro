@@ -4,19 +4,20 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingCTA from '../components/FloatingCTA.astro';
 import IdentityCard from '../components/IdentityCard.astro';
+import { google } from '../data/google';
 ---
 
 <Layout
   title="تواصل معنا | رقم فني مطابخ بالدمام 0552854516"
-  description="تواصل مع أفضل فني مطابخ بالدمام والمنطقة الشرقية: صيانة مطابخ، فك وتركيب، تعديل وقص، تغيير رخام ومفصلات. اتصال مباشر وواتساب 0552854516 متاحون حتى 2 ليلاً."
+  description="رقم فني مطابخ بالدمام 0552854516، اتصال وواتساب يوميًا من 7 صباحًا حتى 2 بعد منتصف الليل. أرسل صورة العطل واسم الحي."
   page="contact"
-  ogImage="/img/kitchen-project-17-1400.jpg"
+  ogImage="/img/kitchen-work-05-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={1400}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
-  <section class="page-hero" style="background-image: url('/img/kitchen-project-17-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-05-900.webp');">
     <div class="container">
       <h1 data-ar="تواصل معنا - رقم فني مطابخ بالدمام" data-en="Contact Us - Dammam Kitchen Technician">تواصل معنا - رقم فني مطابخ بالدمام</h1>
       <p data-ar="فريقنا المتخصص في صيانة، فك، تركيب، وتعديل مطابخ الدمام جاهز لاستقبال اتصالاتكم ورسائلكم طوال اليوم من 7:00 ص حتى 2:00 بعد منتصف الليل." data-en="Our specialized Dammam kitchen repair & installation team is ready to receive your calls and messages daily from 7:00 AM to 2:00 AM.">
@@ -34,8 +35,8 @@ import IdentityCard from '../components/IdentityCard.astro';
         <div class="card contact-form-card">
           <span class="badge" data-ar="نموذج الحجز السريع" data-en="Fast Booking Form">نموذج الحجز السريع</span>
           <h2 class="form-title" data-ar="أرسل طلبك مباشرة إلى واتساب الفني" data-en="Send Request Directly to WhatsApp">أرسل طلبك مباشرة إلى واتساب الفني</h2>
-          <p class="form-intro" data-ar="املأ البيانات وسيقوم النموذج بتحويلها فوراً إلى رسالة واتساب منسقة ومجهزة للإرسال السريع." data-en="Fill the fields and the form will instantly format your message and open WhatsApp.">
-            املأ البيانات وسيقوم النموذج بتحويلها فوراً إلى رسالة واتساب منسقة ومجهزة للإرسال السريع.
+          <p class="form-intro" data-ar="املأ البيانات لتتحول إلى رسالة واتساب جاهزة للإرسال." data-en="Fill the fields and the form will instantly format your message and open WhatsApp.">
+            املأ البيانات لتتحول إلى رسالة واتساب جاهزة للإرسال.
           </p>
 
           <form id="contact-form" class="smart-form">
@@ -106,7 +107,7 @@ import IdentityCard from '../components/IdentityCard.astro';
 
             <button type="submit" class="btn btn-whatsapp btn-lg submit-btn">
               <span>💬</span>
-              <span data-ar="إرسال الطلب فوراً عبر واتساب" data-en="Send Request via WhatsApp">إرسال الطلب فوراً عبر واتساب</span>
+              <span data-ar="إرسال الطلب عبر واتساب" data-en="Send Request via WhatsApp">إرسال الطلب عبر واتساب</span>
             </button>
           </form>
         </div>
@@ -117,8 +118,8 @@ import IdentityCard from '../components/IdentityCard.astro';
           <!-- Contact Promotional Banner -->
           <div class="contact-banner-card card">
             <picture>
-            <source type="image/webp" srcset="/img/kitchen-installation-dammam-1400.webp 1400w, /img/kitchen-installation-dammam-900.webp 900w, /img/kitchen-installation-dammam-600.webp 600w, /img/kitchen-installation-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 600px" />
-            <img src="/img/kitchen-installation-dammam-900.jpg" srcset="/img/kitchen-installation-dammam-1400.jpg 1400w, /img/kitchen-installation-dammam-900.jpg 900w, /img/kitchen-installation-dammam-600.jpg 600w, /img/kitchen-installation-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 600px" alt="رقم صيانة مطابخ الدمام 0552854516" class="contact-promo-img" width="600" height="600" loading="lazy" decoding="async" />
+            <source type="image/webp" srcset="/img/kitchen-work-11-1400.webp 1400w, /img/kitchen-work-11-900.webp 900w, /img/kitchen-work-11-600.webp 600w, /img/kitchen-work-11-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 600px" />
+            <img src="/img/kitchen-work-11-900.jpg" srcset="/img/kitchen-work-11-1400.jpg 1400w, /img/kitchen-work-11-900.jpg 900w, /img/kitchen-work-11-600.jpg 600w, /img/kitchen-work-11-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 600px" alt="مطبخ رمادي طويل بخزائن علوية وسفلية وسطح أبيض" class="contact-promo-img" width="600" height="361" loading="lazy" decoding="async" />
           </picture>
           </div>
 
@@ -138,7 +139,7 @@ import IdentityCard from '../components/IdentityCard.astro';
               <a href="https://wa.me/966552854516?text=مرحباً، أحتاج خدمة صيانة مطابخ" target="_blank" rel="noopener noreferrer" class="contact-channel-item wa-channel">
                 <span class="c-icon">💬</span>
                 <div>
-                  <strong data-ar="محادثة واتساب الفورية" data-en="Direct WhatsApp Chat">محادثة واتساب الفورية</strong>
+                  <strong data-ar="محادثة واتساب" data-en="Direct WhatsApp Chat">محادثة واتساب</strong>
                   <span class="c-val" dir="ltr">+966 55 285 4516</span>
                 </div>
               </a>
@@ -163,11 +164,11 @@ import IdentityCard from '../components/IdentityCard.astro';
 
           <!-- Google Map Embed -->
           <div class="card map-card">
-            <h3 data-ar="نطاق التغطية الجغرافية - الدمام والشرقية" data-en="Geographic Coverage - Dammam & EP">نطاق التغطية الجغرافية - الدمام والشرقية</h3>
+            <h3 data-ar="فني مطابخ الدمام على خرائط جوجل" data-en="Our business on Google Maps">فني مطابخ الدمام على خرائط جوجل</h3>
             <div class="map-iframe-box">
               <iframe
                 title="موقع صيانة مطابخ الدمام على خريطة جوجل"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114441.52808298287!2d50.01633427329388!3d26.42068285514041!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49e29a99ef397d%3A0xb36b33534b8c0677!2sDammam%20Saudi%20Arabia!5e0!3m2!1sen!2ssa!4v1700000000000!5m2!1sen!2ssa"
+                src={`${google.url}&hl=ar&output=embed`}
                 width="100%"
                 height="280"
                 style="border:0; border-radius: 12px;"
@@ -178,13 +179,13 @@ import IdentityCard from '../components/IdentityCard.astro';
             </div>
             <div class="map-action">
               <a
-                href="https://maps.google.com/?q=Dammam,+Saudi+Arabia"
+                href={google.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-outline map-dir-btn"
               >
                 <span>🗺️</span>
-                <span data-ar="فتح الموقع في خرائط جوجل" data-en="Open in Google Maps">فتح الموقع في خرائط جوجل</span>
+                <span data-ar="افتح البطاقة والتقييمات" data-en="Open in Google Maps">افتح البطاقة والتقييمات</span>
               </a>
             </div>
           </div>
@@ -256,7 +257,7 @@ import IdentityCard from '../components/IdentityCard.astro';
   margin-bottom: 0.5rem;
 }
 
-[data-theme="dark"] .form-title {
+:global([data-theme="dark"]) .form-title {
   color: var(--color-accent);
 }
 
@@ -346,7 +347,7 @@ import IdentityCard from '../components/IdentityCard.astro';
   padding-bottom: 0.5rem;
 }
 
-[data-theme="dark"] .info-box h3 {
+:global([data-theme="dark"]) .info-box h3 {
   color: var(--color-accent);
 }
 
@@ -384,7 +385,7 @@ import IdentityCard from '../components/IdentityCard.astro';
   text-align: start;
 }
 
-[data-theme="dark"] .contact-channel-item strong {
+:global([data-theme="dark"]) .contact-channel-item strong {
   color: var(--color-accent);
 }
 
@@ -406,7 +407,7 @@ import IdentityCard from '../components/IdentityCard.astro';
   margin-bottom: 1rem;
 }
 
-[data-theme="dark"] .map-card h3 {
+:global([data-theme="dark"]) .map-card h3 {
   color: var(--color-accent);
 }
 

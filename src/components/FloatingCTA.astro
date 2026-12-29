@@ -59,7 +59,6 @@
 
 .floating-wa {
   background: linear-gradient(135deg, #25D366, #128C7E);
-  animation: pulse 2.5s infinite;
 }
 
 .floating-phone {
@@ -67,7 +66,6 @@
 }
 
 .floating-btn:hover {
-  transform: scale(1.12);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
@@ -83,30 +81,15 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transform: translateX(10px);
   transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-[dir="ltr"] .cta-tooltip {
-  transform: translateX(-10px);
+:global([dir="ltr"]) .cta-tooltip {
 }
 
 .floating-btn:hover .cta-tooltip {
   opacity: 1;
-  transform: translateX(0);
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-  }
 }
 
 @media (max-width: 768px) {

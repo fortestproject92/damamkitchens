@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { google } from '../data/google';
 
 export interface Props {
   title: string;
@@ -10,38 +11,43 @@ export interface Props {
   ogImageWidth?: number;
   ogImageHeight?: number;
   preloadImage?: string;
+  /** Questions that are visible on the page; emits FAQPage only when given. */
+  faqs?: { q: string; a: string }[];
+  noindex?: boolean;
 }
 
 const {
   title,
   description,
-  canonical = `https://www.damamkitchens.com${Astro.url.pathname}`,
-  page = '',
-  ogImage = '/img/hero-kitchen-1200.jpg',
-  ogImageWidth = 1200,
-  ogImageHeight = 675,
-  preloadImage
+  canonical = `https://damamkitchens.com${Astro.url.pathname}`,
+  ogImage = '/img/kitchen-work-12-1400.jpg',
+  ogImageWidth = 1400,
+  ogImageHeight = 842,
+  preloadImage,
+  faqs = [],
+  noindex = false
 } = Astro.props;
 
-const siteUrl = 'https://www.damamkitchens.com';
+const siteUrl = 'https://damamkitchens.com';
 const siteName = 'فني صيانة وتركيب مطابخ بالدمام | صيانة وتفصيل وتعديل مطابخ';
 const phone = '+966552854516';
-const whatsapp = '966552854516';
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
-  "name": "فني مطابخ وصيانة مطابخ بالدمام",
-  "alternateName": ["صيانة مطابخ الدمام", "فني مطابخ الدمام", "فك وتركيب مطابخ بالدمام", "معلم مطابخ بالدمام"],
-  "description": description,
+  "@id": `${siteUrl}/#business`,
+  "name": google.name,
+  "alternateName": ["صيانة مطابخ الدمام", "فك وتركيب مطابخ بالدمام", "معلم مطابخ بالدمام"],
+  "description": "صيانة المطابخ وفكها وتركيبها وتعديل الدواليب وتغيير الرخام والمفصلات في الدمام والمنطقة الشرقية.",
   "url": siteUrl,
+  "hasMap": google.url,
+  "sameAs": [google.url],
   "telephone": phone,
   "priceRange": "$$",
   "image": `${siteUrl}/img/logo-mark-360.jpg`,
   "logo": `${siteUrl}/img/logo-mark-360.jpg`,
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "الدمام",
     "addressLocality": "الدمام",
     "addressRegion": "المنطقة الشرقية",
     "addressCountry": "SA"
@@ -128,64 +134,27 @@ const localBusinessSchema = {
         }
       }
     ]
-  },
-  "sameAs": [
-    `https://wa.me/${whatsapp}`
-  ]
+  }
 };
 
-const faqSchema = {
+const faqSchema = faqs.length > 0 && {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "ما هي الخدمات التي يقدمها فني مطابخ الدمام؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "يقدم فني مطابخ الدمام خدمات شاملة تشمل: صيانة مطابخ الألمنيوم والخشب والصاج، فك وتركيب ونقل المطابخ، قص وتعديل الدواليب والرخام، استبدال المفصلات بمفصلات هيدروليك أصلية، إصلاح مجاري وسحابات الأدراج، تغيير الرخام الطبيعي والصناعي، وصيانة مطابخ إيكيا."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل توفرون خدمة فك ونقل وتركيب المطابخ في الدمام والشرقية؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعم، نوفر فك المطابخ بأمان، ونقلها، وإعادة تركيبها مع إمكانية تعديل المقاسات وقص الرخام والكاونترات ليتطابق المطبخ بدقة مع المساحة الجديدة."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ما أوقات عمل فني صيانة المطابخ بالدمام؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعمل يومياً طوال أيام الأسبوع من الساعة 7:00 صباحاً حتى 2:00 بعد منتصف الليل مع خدمة الحضور الفوري لموقعك في الدمام والخبر والمنطقة الشرقية."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ما المناطق التي يغطيها فني مطابخ الدمام؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نغطي كافة أحياء الدمام (حي الشاطئ، الفيصلية، الجلوية، النور، المزروعية، طيبة، ضاحية الملك فهد، العزيزية، الفاخرية...) بالإضافة إلى الخبر، الظهران، القطيف، سيهات، والجبيل."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "كيف أطلب فني مطابخ في الدمام؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "يمكنك التواصل مباشرة عبر الاتصال أو الواتساب على الرقم 0552854516 وسيتوجه الفني إلى منزلك بكامل المعدات وقطع الغيار الأصلية فوراً."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل يتم تصليح المفصلات والدواليب في المنزل مباشرة؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعم، تتم أعمال الصيانة وتغيير المفصلات الهيدروليكية وإصلاح سحابات الأدراج والقص والتعديل داخل منزلك مباشرة في نفس الزيارة دون الحاجة لنقل المطبخ."
-      }
-    }
+  "mainEntity": faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a }
+  }))
+};
+
+// Pages nested under /services/, /areas/ and /blog/ print their own three-level breadcrumb.
+const isTopLevelPage = Astro.url.pathname.split('/').filter(Boolean).length === 1 && !noindex;
+const breadcrumbSchema = isTopLevelPage && {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": `${siteUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": title.split('|')[0].trim(), "item": canonical }
   ]
 };
 ---
@@ -200,9 +169,9 @@ const faqSchema = {
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content={siteName} />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
   <!-- Canonical -->
-  <link rel="canonical" href={canonical} />
+  {!noindex && <link rel="canonical" href={canonical} />}
 
   <!-- Local SEO Geo Meta (Dammam & Eastern Province) -->
   <meta name="geo.region" content="SA-04" />
@@ -241,32 +210,16 @@ const faqSchema = {
   <!-- Google Fonts - Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" />
 
   {preloadImage && (
-    <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={preloadImage} fetchpriority="high" />
   )}
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "الرئيسية",
-        "item": siteUrl
-      },
-      ...(page && page !== 'home' ? [{
-        "@type": "ListItem",
-        "position": 2,
-        "name": title.split('|')[0].trim(),
-        "item": canonical
-      }] : [])
-    ]
-  })} />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
   <!-- Dark Mode Init Script (runs before render to prevent flash) -->
   <script is:inline>
@@ -307,7 +260,6 @@ const faqSchema = {
 
       function setTheme(t) {
         html.setAttribute('data-theme', t);
-        localStorage.setItem('theme', t);
         var icon = document.getElementById('theme-icon');
         if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
       }
@@ -316,7 +268,9 @@ const faqSchema = {
 
       btn.addEventListener('click', function() {
         var current = html.getAttribute('data-theme');
-        setTheme(current === 'dark' ? 'light' : 'dark');
+        var next = current === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        localStorage.setItem('theme', next); // remember only a choice the visitor made
       });
     }
 
@@ -349,7 +303,8 @@ const faqSchema = {
       }
 
       var savedLang = localStorage.getItem('lang') || 'ar';
-      applyLang(savedLang);
+      // The HTML is already Arabic, so only rewrite it for visitors who chose English.
+      if (savedLang !== 'ar') applyLang(savedLang);
 
       btn.addEventListener('click', function() {
         var current = html.lang === 'ar' ? 'en' : 'ar';
@@ -378,19 +333,6 @@ const faqSchema = {
       });
     }
 
-    // =============== SMOOTH SCROLL ===============
-    function initSmoothScroll() {
-      document.querySelectorAll('a[href^="#"]').forEach(function(a) {
-        a.addEventListener('click', function(e) {
-          var target = document.querySelector(a.getAttribute('href'));
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-    }
-
     // =============== STICKY HEADER ===============
     function initStickyHeader() {
       var header = document.getElementById('site-header');
@@ -400,39 +342,12 @@ const faqSchema = {
       }, { passive: true });
     }
 
-    // =============== FAQ ACCORDION ===============
-    function initAccordion() {
-      document.querySelectorAll('.faq-question').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var item = btn.closest('.faq-item');
-          var answer = item.querySelector('.faq-answer');
-          var isOpen = item.classList.contains('open');
-
-          // Close all
-          document.querySelectorAll('.faq-item.open').forEach(function(o) {
-            o.classList.remove('open');
-            o.querySelector('.faq-answer').style.maxHeight = '0';
-            o.querySelector('.faq-icon').textContent = '+';
-          });
-
-          // Open clicked if was closed
-          if (!isOpen) {
-            item.classList.add('open');
-            answer.style.maxHeight = answer.scrollHeight + 'px';
-            item.querySelector('.faq-icon').textContent = '−';
-          }
-        });
-      });
-    }
-
     // Init all on DOM ready
     document.addEventListener('DOMContentLoaded', function() {
       initDarkMode();
       initBilingual();
       initMobileMenu();
-      initSmoothScroll();
       initStickyHeader();
-      initAccordion();
     });
   </script>
 </body>

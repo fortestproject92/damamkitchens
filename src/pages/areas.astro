@@ -12,21 +12,18 @@ const districts = [
   { slug: 'alnoor', name: 'حي النور', nameEn: 'Al Noor', note: 'مطابخ ضيقة الزوايا — تحتاج مفصلات 165 درجة', noteEn: 'Tight L/U corners — needs 165° hinges' },
   { slug: 'altuba', name: 'حي طيبة', nameEn: 'Al Tubah', note: 'إضافات بمواد مختلفة — فواصل وانحرافات', noteEn: 'Extensions with mismatched materials — gaps and misalignment' },
   { slug: 'dahiyat-almalk-fahd', name: 'ضاحية الملك فهد', nameEn: 'Dahiyat Al Malik Fahd', note: 'فلل جديدة — تثبيت قبل جفاف الجدار', noteEn: 'New villas — mounted before walls fully cured' },
-  { slug: 'alarid', name: 'حي العارض', nameEn: 'Al Arid', note: 'أسطح رخام طويلة — انحناء بسبب حامل ضعيف', noteEn: 'Long countertops — sagging from weak supports' },
-  { slug: 'almuraikabat', name: 'حي المراكبات', nameEn: 'Al Muraikabat', note: 'فلل مجددة — أبواب ثقيلة على مفصلات قديمة', noteEn: 'Renovated villas — heavy doors on old hinges' },
+  { slug: 'almuraikabat', name: 'حي المريكبات', nameEn: 'Al Muraikabat', note: 'فلل مجددة — أبواب ثقيلة على مفصلات قديمة', noteEn: 'Renovated villas — heavy doors on old hinges' },
   { slug: 'almanar', name: 'حي المنار', nameEn: 'Al Manar', note: 'إصلاح بدل استبدال — أسرع وأوفر', noteEn: 'Repair over replace — faster and cheaper' },
 ];
 
-const PILL_SLUGS = {"حي الشاطئ": "alshati", "حي الفيصلية": "alfaisaliyah", "حي المزروعية": "almzrouia", "حي الجلوية": "aljuluwia", "حي النور": "alnoor", "حي طيبة": "altuba", "ضاحية الملك فهد": "dahiyat-almalk-fahd", "حي العارض": "alarid", "حي المراكبات": "almuraikabat", "حي المنار": "almanar"} as Record<string, string>;
+const PILL_SLUGS = {"حي الشاطئ": "alshati", "حي الفيصلية": "alfaisaliyah", "حي المزروعية": "almzrouia", "حي الجلوية": "aljuluwia", "حي النور": "alnoor", "حي طيبة": "altuba", "ضاحية الملك فهد": "dahiyat-almalk-fahd", "حي المريكبات": "almuraikabat", "حي المنار": "almanar"} as Record<string, string>;
 
 const areas = [
   {
-    cityAr: "مدينة الدمام (التغطية الكاملة لكافة الأحياء)",
-    cityEn: "Dammam City (Full District Coverage)",
-    speedAr: "وصول خلال 20 - 30 دقيقة",
-    speedEn: "Arrival within 20 - 30 mins",
-    descAr: "نوفر ورشة متنقلة متكاملة تجوب جميع أحياء الدمام لتقديم خدمات فني المطابخ الفورية: صيانة مطابخ الألمنيوم والخشب، فك وتركيب ونقل، تعديل وقص الدواليب، تغيير الرخام، وإصلاح المفصلات وسحابات الأدراج.",
-    descEn: "A mobile workshop covering all Dammam districts for instant kitchen repair, moving, dismantling, resizing, countertops, and hardware fixes.",
+    cityAr: "مدينة الدمام",
+    cityEn: "Dammam",
+    descAr: "صيانة مطابخ الألمنيوم والخشب، فك وتركيب ونقل، تعديل وقص الدواليب، تغيير الرخام، وإصلاح المفصلات وسحابات الأدراج.",
+    descEn: "Kitchen repair, moving, dismantling, resizing, countertops, and hardware fixes.",
     districtsAr: [
       "حي الشاطئ", "حي الفيصلية", "حي الجلوية", "حي النور", "حي المزروعية", "حي طيبة",
       "حي الفاخرية", "حي العزيزية", "ضاحية الملك فهد", "حي أحد", "حي المنار", "حي الروضة",
@@ -41,10 +38,8 @@ const areas = [
   {
     cityAr: "مدينة الخبر والظهران",
     cityEn: "Khobar & Dhahran",
-    speedAr: "وصول خلال 25 - 35 دقيقة",
-    speedEn: "Arrival within 25 - 35 mins",
-    descAr: "خدمة صيانة دورية وطارئة لمطابخ الشقق والفلل في الخبر والظهران بأعلى مواصفات الإتقان.",
-    descEn: "Regular and emergency kitchen maintenance for apartments and villas across Khobar and Dhahran.",
+    descAr: "صيانة وفك وتركيب المطابخ في شقق وفلل الخبر والظهران.",
+    descEn: "Kitchen repair and installation for apartments and villas across Khobar and Dhahran.",
     districtsAr: [
       "الحزام الذهبي", "الحزام الأخضر", "العقربية", "الراكة الجنوبية", "الراكة الشمالية",
       "حي العليا", "حي الخزامى", "حي الجسر", "حي التحلية", "حي الدانة", "حي الدوحة", "حي القشلة"
@@ -57,10 +52,8 @@ const areas = [
   {
     cityAr: "محافظة القطيف وسيهات وعنك",
     cityEn: "Qatif, Saihat & Anak",
-    speedAr: "وصول خلال 30 - 40 دقيقة",
-    speedEn: "Arrival within 30 - 40 mins",
-    descAr: "صيانة شاملة لكافة مطابخ الألمنيوم والخشب وتغيير المفصلات التالفة بقطع غيار أصلية ومكفولة.",
-    descEn: "Comprehensive repair for all aluminum and wooden kitchens with genuine guaranteed hardware.",
+    descAr: "صيانة مطابخ الألمنيوم والخشب وتغيير المفصلات والسكك التالفة.",
+    descEn: "Repair of aluminum and wooden kitchens, worn hinges and drawer slides.",
     districtsAr: [
       "سيهات", "عنك", "النابية", "حي المجيدية", "حي الشاطئ بالقطيف", "حي التركيا",
       "تاروت", "صفوى", "أم الساهك", "القديح", "العوامية", "حي الدخل المحدود"
@@ -73,8 +66,6 @@ const areas = [
   {
     cityAr: "مدينة الجبيل (البلد والصناعية)",
     cityEn: "Jubail (City & Industrial)",
-    speedAr: "تنسيق مسبق وسرعة حضور",
-    speedEn: "Prior scheduling & fast dispatch",
     descAr: "نلبي طلبات سكان الجبيل الصناعية ومخططات الجبيل البلد لصيانة وتحديث مفصلات وسحابات المطابخ.",
     descEn: "Serving residents of Jubail Industrial and Jubail downtown for full kitchen hinge and drawer upgrades.",
     districtsAr: [
@@ -89,9 +80,7 @@ const areas = [
   {
     cityAr: "رأس تنورة وبقيق والقرى الشرقية",
     cityEn: "Ras Tanura, Abqaiq & Nearby Towns",
-    speedAr: "زيارات مجدولة منتظمة",
-    speedEn: "Regular scheduled visits",
-    descAr: "نوفر حلول الصيانة المتنقلة للمطابخ المنزلية في رأس تنورة وبقيق والمناطق القريبة بأعلى دقة.",
+    descAr: "نوفر حلول الصيانة المتنقلة للمطابخ المنزلية في رأس تنورة وبقيق والمناطق القريبة.",
     descEn: "Delivering mobile kitchen repair solutions across Ras Tanura, Abqaiq and surrounding areas.",
     districtsAr: [
       "رأس تنورة (رحيمة)", "حي النجمة", "حي الدانة برأس تنورة", "بقيق", "عين دار", "العيون"
@@ -104,20 +93,20 @@ const areas = [
 ---
 
 <Layout
-  title="فني مطابخ بالدمام والشرقية | تغطية شاملة لكافة الأحياء والمدن 0552854516"
-  description="فني مطابخ متنقل يغطي كافة أحياء الدمام والخبر والظهران والقطيف والجبيل: صيانة مطابخ، فك وتركيب ونقل، تعديل وقص، تغيير رخام ومفصلات هيدروليك. وصول سريع 20-30 دقيقة."
+  title="فني مطابخ بالدمام والخبر والقطيف | مناطق الخدمة"
+  description="نصل إلى كل أحياء الدمام والخبر والظهران والقطيف وسيهات والجبيل لصيانة المطابخ وفكها وتركيبها وتغيير الرخام والمفصلات. يوميًا 7ص-2ص. 0552854516"
   page="areas"
-  ogImage="/img/kitchen-project-13-1400.jpg"
+  ogImage="/img/kitchen-work-12-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={1400}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
-  <section class="page-hero" style="background-image: url('/img/kitchen-project-13-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-12-900.webp');">
     <div class="container">
       <h1 data-ar="مناطق تغطية فني مطابخ بالدمام والشرقية" data-en="Kitchen Technician Service Areas & Coverage">مناطق تغطية فني مطابخ بالدمام والشرقية</h1>
-      <p data-ar="ورشة فني مطابخ متنقلة تصلك أينما كنت في الدمام وكافة مدن ومحافظات المنطقة الشرقية في أسرع وقت." data-en="A mobile kitchen repair workshop arriving at your doorstep anywhere in Dammam and Eastern Province in record time.">
-        ورشة فني مطابخ متنقلة تصلك أينما كنت في الدمام وكافة مدن ومحافظات المنطقة الشرقية في أسرع وقت.
+      <p data-ar="اختر مدينتك أو حيك لتعرف ماذا نصلح فيه." data-en="Pick your city or district to see what we repair there.">
+        اختر مدينتك أو حيك لتعرف ماذا نصلح فيه.
       </p>
     </div>
   </section>
@@ -153,7 +142,6 @@ const areas = [
             <div class="area-header">
               <div>
                 <h2 class="area-city-title">📍 <span data-ar={area.cityAr} data-en={area.cityEn}>{area.cityAr}</span></h2>
-                <span class="area-speed-tag">⚡ <span data-ar={area.speedAr} data-en={area.speedEn}>{area.speedAr}</span></span>
               </div>
               <a
                 href={`https://wa.me/966552854516?text=${encodeURIComponent(`مرحباً، أحتاج فني صيانة مطابخ في: ${area.cityAr}`)}`}
@@ -169,7 +157,7 @@ const areas = [
             <p class="area-desc" data-ar={area.descAr} data-en={area.descEn}>{area.descAr}</p>
 
             <div class="area-districts">
-              <strong data-ar="أبرز الأحياء المشمولة بالتغطية الفورية:" data-en="Key Districts Covered Instantly:">أبرز الأحياء المشمولة بالتغطية الفورية:</strong>
+              <strong data-ar="من الأحياء التي نصل إليها:" data-en="Districts we reach include:">من الأحياء التي نصل إليها:</strong>
               <div class="districts-tags">
                 {area.districtsAr.map((dAr, i) => {
                   const slug = PILL_SLUGS[dAr];
@@ -186,8 +174,8 @@ const areas = [
       <!-- Live Dispatch Banner -->
       <div class="dispatch-banner card">
         <h3 data-ar="هل حيّك أو منطقتك غير مذكورة في القائمة أعلاه؟" data-en="Is your neighborhood not listed above?">هل حيّك أو منطقتك غير مذكورة في القائمة أعلاه؟</h3>
-        <p data-ar="لا تقلق! تغطيتنا تشمل كافة أنحاء المنطقة الشرقية. تواصل معنا مباشرة وحدد موقعك وسنصل إليك في أقرب فرصة." data-en="Don't worry! We cover the entire Eastern Province. Reach out directly with your location and we'll dispatch a technician promptly.">
-          لا تقلق! تغطيتنا تشمل كافة أنحاء المنطقة الشرقية. تواصل معنا مباشرة وحدد موقعك وسنصل إليك في أقرب فرصة.
+        <p data-ar="أرسل موقعك على واتساب لنخبرك هل نصل إليه." data-en="Send your location on WhatsApp and we will tell you if we reach it.">
+          أرسل موقعك على واتساب لنخبرك هل نصل إليه.
         </p>
         <div class="dispatch-actions">
           <a href="https://wa.me/966552854516?text=مرحباً، أود الاستفسار عن التغطية في موقعي" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
@@ -227,7 +215,6 @@ const areas = [
 }
 
 .district-card:hover {
-  transform: translateY(-4px);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-md);
 }
@@ -238,7 +225,7 @@ const areas = [
   color: var(--color-secondary);
 }
 
-[data-theme="dark"] .district-name { color: var(--color-accent); }
+:global([data-theme="dark"]) .district-name { color: var(--color-accent); }
 
 .district-note {
   font-size: .875rem;
@@ -284,7 +271,7 @@ const areas = [
   border-left: 5px solid var(--color-primary);
 }
 
-[dir="rtl"] .area-card {
+:global([dir="rtl"]) .area-card {
   border-left: 1px solid var(--border-color);
   border-right: 5px solid var(--color-primary);
 }
@@ -304,23 +291,11 @@ const areas = [
   margin-bottom: 0.35rem;
 }
 
-[data-theme="dark"] .area-city-title {
+:global([data-theme="dark"]) .area-city-title {
   color: var(--color-accent);
 }
 
-.area-speed-tag {
-  display: inline-block;
-  background: rgba(37, 211, 102, 0.12);
-  color: #128C7E;
-  font-weight: 700;
-  font-size: 0.85rem;
-  padding: 4px 12px;
-  border-radius: 20px;
-}
 
-[data-theme="dark"] .area-speed-tag {
-  color: #25D366;
-}
 
 .area-desc {
   color: var(--text-secondary);
@@ -337,7 +312,7 @@ const areas = [
   margin-bottom: 0.75rem;
 }
 
-[data-theme="dark"] .area-districts strong {
+:global([data-theme="dark"]) .area-districts strong {
   color: #fff;
 }
 
@@ -376,7 +351,7 @@ const areas = [
   margin-bottom: 0.75rem;
 }
 
-[data-theme="dark"] .dispatch-banner h3 {
+:global([data-theme="dark"]) .dispatch-banner h3 {
   color: var(--color-accent);
 }
 

@@ -3,571 +3,149 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingCTA from '../components/FloatingCTA.astro';
-import IdentityCard from '../components/IdentityCard.astro';
+import { google } from '../data/google';
+
+const ratingAr = `${google.rating} من ${google.count} تقييمًا على خرائط جوجل`;
+const ratingEn = `${google.rating} from ${google.count} Google Maps reviews`;
+
+const services = [
+  { href: '/services/kitchen-maintenance/', photo: 'kitchen-work-07', alt: 'مطبخ رمادي فاتح بموقد غاز وشفاط أثناء التركيب', ar: 'صيانة المطابخ', en: 'Kitchen maintenance', textAr: 'أبواب مائلة، أرفف هابطة وخشب متضرر من الرطوبة.', textEn: 'Sagging doors, dropped shelves and moisture-damaged wood.' },
+  { href: '/services/kitchen-moving-installation/', photo: 'kitchen-work-15', alt: 'وحدات مطبخ بيج معلقة وأرضية قبل تركيب السطح', ar: 'فك وتركيب ونقل', en: 'Moving & installation', textAr: 'نرقّم القطع ونعدّل المقاسات على المكان الجديد.', textEn: 'Numbered parts, adjusted to fit the new space.' },
+  { href: '/services/hinges-drawer-slides/', photo: 'kitchen-work-10', alt: 'دواليب مطبخ رمادية بأبواب زجاجية ومقابض سوداء', ar: 'المفصلات والأدراج', en: 'Hinges & drawers', textAr: 'ضبط أو تغيير المفصلات والسحابات.', textEn: 'Hinges and drawer slides adjusted or replaced.' },
+  { href: '/services/kitchen-marble/', photo: 'kitchen-work-05', alt: 'مطبخ أبيض بسطح رخام فاتح ومقابض ذهبية وخزائن زجاجية', ar: 'رخام المطابخ', en: 'Countertops', textAr: 'علاج الشروخ أو تغيير السطح.', textEn: 'Crack repair or a new top.' },
+  { href: '/services/kitchen-resizing-carpentry/', photo: 'kitchen-work-08', alt: 'مطبخ رمادي بفرن وميكروويف مدمجين داخل الدولاب', ar: 'تعديل وقص الدواليب', en: 'Cabinet resizing', textAr: 'مكان لغسالة الصحون أو الفرن، وكبائن إضافية.', textEn: 'Space for a dishwasher or oven, plus extra units.' },
+  { href: '/services/ikea-ready-kitchens/', photo: 'kitchen-work-13', alt: 'خزائن مطبخ علوية رمادية ومطبقية صحون خلف أبواب زجاجية', ar: 'مطابخ إيكيا والجاهزة', en: 'IKEA & ready kitchens', textAr: 'تجميع وتثبيت وضبط.', textEn: 'Assembly, fixing and adjustment.' },
+];
+
+// Shown on the page and reused for the FAQPage data, so the two always match.
+const faqs = [
+  {
+    q: 'كم تكلفة صيانة المطبخ في الدمام؟',
+    a: 'تعتمد على نوع المطبخ وعدد القطع التالفة وحجم العمل. أرسل صورة العطل على واتساب لنحدد المطلوب.',
+    qEn: 'How much does kitchen repair cost in Dammam?',
+    aEn: 'It depends on the kitchen type and the number of damaged parts. Send a photo on WhatsApp so we can see what is needed.',
+  },
+  {
+    q: 'هل يتم إصلاح المطبخ في المنزل؟',
+    a: 'نعم، أغلب الإصلاحات تتم في مكانها دون فك المطبخ. الفك الكامل يكون عند نقل المطبخ أو تلف هيكله.',
+    qEn: 'Is the repair done at home?',
+    aEn: 'Yes. Most repairs are done in place. Full dismantling is only for moving a kitchen or a damaged frame.',
+  },
+  {
+    q: 'كم يستغرق الإصلاح؟',
+    a: 'الباب المرتخي أو الدرج العالق ينتهي عادةً في زيارة واحدة من ساعة إلى ساعتين. الأعمال الكبيرة قد تحتاج زيارتين.',
+    qEn: 'How long does a repair take?',
+    aEn: 'A loose door or stuck drawer usually takes one visit of one to two hours. Bigger jobs may need two visits.',
+  },
+  {
+    q: 'باب المطبخ مائل، هل أغيّر المفصلة؟',
+    a: 'ليس دائمًا. قد يكفي ضبط البراغي. أما الباب الذي لا يثبت مغلقًا أو يصفق فمفصلته تحتاج تغييرًا.',
+    qEn: 'My cabinet door is tilted. Do I need a new hinge?',
+    aEn: 'Not always; adjusting the screws may be enough. A door that will not stay shut, or slams, needs a new hinge.',
+  },
+  {
+    q: 'هل تنقلون المطبخ إلى بيت جديد؟',
+    a: 'نعم، نفكه ونرقّم قطعه وننقله ونركبه، ونقص الدواليب إذا اختلفت المقاسات. المطبخ المتوسط يحتاج عادةً يومين.',
+    qEn: 'Can you move my kitchen to a new home?',
+    aEn: 'Yes. We dismantle, number, move and refit it, and cut cabinets if sizes differ. A medium kitchen usually takes two days.',
+  },
+  {
+    q: 'هل يمكن إدخال غسالة صحون في مطبخ قائم؟',
+    a: 'نعم، نقص الدولاب المناسب ونعدّله لغسالة الصحون أو الفرن المدمج.',
+    qEn: 'Can a dishwasher fit into my existing kitchen?',
+    aEn: 'Yes. We cut and adjust the right cabinet for a dishwasher or a built-in oven.',
+  },
+  {
+    q: 'رخام المطبخ مشروخ، أصلحه أم أغيّره؟',
+    a: 'الشرخ الصغير الثابت يُعالج غالبًا. يحتاج السطح تغييرًا إذا امتد الشرخ لأكثر من نصف عرضه أو تكرر في المكان نفسه.',
+    qEn: 'My countertop is cracked. Repair or replace?',
+    aEn: 'A small, stable crack can usually be repaired. Replace the top if the crack crosses more than half its width or keeps coming back.',
+  },
+  {
+    q: 'هل تركبون مطابخ إيكيا؟',
+    a: 'نعم، نركب ونصلح مطابخ إيكيا والمطابخ الصينية والتركية الجاهزة.',
+    qEn: 'Do you install IKEA kitchens?',
+    aEn: 'Yes. We install and repair IKEA, Chinese and Turkish ready-made kitchens.',
+  },
+  {
+    q: 'ما المدن التي تصلون إليها؟',
+    a: 'كل أحياء الدمام، والخبر والظهران والقطيف وسيهات وعنك والجبيل.',
+    qEn: 'Which cities do you cover?',
+    aEn: 'All of Dammam, plus Khobar, Dhahran, Qatif, Saihat, Anak and Jubail.',
+  },
+  {
+    q: 'متى يمكنني الاتصال؟',
+    a: 'يوميًا من 7 صباحًا حتى 2 بعد منتصف الليل، على الرقم 0552854516 أو واتساب.',
+    qEn: 'When can I call?',
+    aEn: 'Daily from 7 AM to 2 AM, on 0552854516 or WhatsApp.',
+  },
+];
 ---
 
 <Layout
-  title="فني مطابخ بالدمام | صيانة وتركيب وتفصيل مطابخ وإصلاح مفصلات 0552854516"
-  description="أفضل فني مطابخ بالدمام والشرقية: صيانة مطابخ، فك وتركيب ونقل مطابخ، تعديل وقص دواليب، تغيير رخام طبيعي وصناعي، إصلاح وتبديل مفصلات هيدروليك وسحابات الأدراج. متاحون يومياً 7ص-2ص."
+  title="فني مطابخ بالدمام | صيانة وفك وتركيب مطابخ 0552854516"
+  description="فني مطابخ بالدمام والخبر والقطيف: إصلاح المفصلات والأدراج، فك وتركيب ونقل، تعديل الدواليب وتغيير الرخام. أرسل صورة العطل على واتساب 0552854516."
   page="home"
-  ogImage="/img/modern-kitchen-design-dammam-1400.jpg"
+  ogImage="/img/kitchen-work-12-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={788}
-  preloadImage="/img/modern-kitchen-design-dammam-900.webp"
+  ogImageHeight={842}
+  faqs={faqs.map(({ q, a }) => ({ q, a }))}
 >
   <Header slot="header" />
 
-  <!-- HERO SECTION WITH FLOATING REAL KITCHEN IMAGE (0552854516.jpg) -->
-  <section class="hero-section">
-    <!-- Floating Background Image -->
-    <div class="hero-bg-image"></div>
-    <div class="hero-bg-overlay">
-      <div class="ambient-orb orb-1"></div>
-      <div class="ambient-orb orb-2"></div>
-      <div class="ambient-orb orb-3"></div>
-      <div class="hero-grid-pattern"></div>
-
-      <!-- Small Floating Kitchen Repair Icons -->
-      <div class="floating-tool tool-hinge" title="مفصلة مطبخ هيدروليك">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-          <line x1="12" y1="4" x2="12" y2="20"></line>
-          <circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"></circle>
-          <circle cx="7.5" cy="15.5" r="1.5" fill="currentColor"></circle>
-          <circle cx="16.5" cy="8.5" r="1.5" fill="currentColor"></circle>
-          <circle cx="16.5" cy="15.5" r="1.5" fill="currentColor"></circle>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-wrench" title="مفتاح ضبط وصيانة">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-screw" title="براغي تثبيت صلبة">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M7 2h10l-2 5H9L7 2z"></path>
-          <line x1="12" y1="7" x2="12" y2="22"></line>
-          <line x1="9" y1="11" x2="15" y2="13"></line>
-          <line x1="9" y1="15" x2="15" y2="17"></line>
-          <line x1="10" y1="19" x2="14" y2="20"></line>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-drawer" title="سحاب ومجرى أدراج">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <rect x="2" y="4" width="20" height="7" rx="1"></rect>
-          <rect x="2" y="13" width="20" height="7" rx="1"></rect>
-          <line x1="10" y1="7.5" x2="14" y2="7.5"></line>
-          <line x1="10" y1="16.5" x2="14" y2="16.5"></line>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-ruler" title="وزن وضبط الفواصل">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M21.3 8.7 8.7 21.3c-.4.4-1 .4-1.4 0L2.7 16.7c-.4-.4-.4-1 0-1.4L15.3 2.7c.4-.4 1-.4 1.4 0l4.6 4.6c.4.4.4 1 0 1.4z"></path>
-          <line x1="7" y1="14" x2="9" y2="16"></line>
-          <line x1="10" y1="11" x2="12" y2="13"></line>
-          <line x1="13" y1="8" x2="15" y2="10"></line>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-driver" title="مفك صيانة دقيق">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="m15 4 5 5"></path>
-          <path d="m18 7-8.5 8.5a2.12 2.12 0 0 1-1.5.6H5v-3a2.12 2.12 0 0 1 .6-1.5L14 3z"></path>
-          <path d="M3 21l3-3"></path>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-sparkle" title="تجديد ونظافة تامة">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-          <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"></path>
-        </svg>
-      </div>
-
-      <div class="floating-tool tool-door" title="كبائن وأبواب مطابخ">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-          <circle cx="8" cy="12" r="1.5" fill="currentColor"></circle>
-        </svg>
-      </div>
-    </div>
-    <div class="container hero-container">
-      
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        <span data-ar="فني مطابخ محترف ومتاح الآن في الدمام والشرقية" data-en="Professional Kitchen Technician Available in Dammam">فني مطابخ محترف ومتاح الآن في الدمام والشرقية</span>
-      </div>
-
-      <h1 class="hero-title">
-        <span data-ar="فني مطابخ وصيانة مطابخ في الدمام" data-en="Kitchen Technician & Maintenance in Dammam">فني مطابخ وصيانة مطابخ في الدمام</span>
-      </h1>
-
-      <p class="hero-desc" data-ar="خدمات متكاملة يقدمها فني مطابخ معتمد: صيانة مطابخ ألمنيوم وخشب وصاج، فك وتركيب ونقل المطابخ، قص وتعديل الدواليب والرخام، استبدال المفصلات بالهيدروليك الإيطالي والألماني، تصليح سحابات الأدراج، وتجديد كامل للمطبخ بأعلى جودة." data-en="Comprehensive services by a certified kitchen technician: aluminum, wood, and sheet metal kitchen repair, kitchen dismantling, moving & installation, cabinet and countertop resizing, soft-close hydraulic hinges, and drawer runner repairs.">
-        خدمات متكاملة يقدمها فني مطابخ معتمد: صيانة مطابخ ألمنيوم وخشب وصاج، فك وتركيب ونقل المطابخ، قص وتعديل الدواليب والرخام، استبدال المفصلات بالهيدروليك الإيطالي والألماني، تصليح سحابات الأدراج، وتجديد كامل للمطبخ بأعلى جودة.
-      </p>
-
-      <div class="hero-actions">
-        <a href="https://wa.me/966552854516?text=مرحباً، أود حجز معاينة لصيانة المطبخ" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" aria-label="واتساب">
-          <span>💬</span>
-          <span data-ar="طلب معاينة عبر واتساب" data-en="Request Inspection via WhatsApp">طلب معاينة عبر واتساب</span>
-        </a>
-        <a href="tel:+966552854516" class="btn btn-secondary btn-lg" aria-label="اتصال">
-          <span>📞</span>
-          <span data-ar="اتصل الآن: 0552854516" data-en="Call Now: 0552854516">اتصل الآن: 0552854516</span>
-        </a>
-      </div>
-
-      <!-- THE REQUESTED FLOATING BIG WIDE HERO BANNER (UNCROPPED) -->
-      <div class="floating-hero-showcase">
-        <div class="floating-hero-frame">
-          <picture>
-            <source type="image/webp" srcset="/img/modern-kitchen-design-dammam-1400.webp 1400w, /img/modern-kitchen-design-dammam-900.webp 900w, /img/modern-kitchen-design-dammam-600.webp 600w, /img/modern-kitchen-design-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 1200px" />
-            <img src="/img/modern-kitchen-design-dammam-900.jpg" srcset="/img/modern-kitchen-design-dammam-1400.jpg 1400w, /img/modern-kitchen-design-dammam-900.jpg 900w, /img/modern-kitchen-design-dammam-600.jpg 600w, /img/modern-kitchen-design-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 1200px" alt="هل تبحث عن مطابخ مميزة وعصرية؟ صيانة مطابخ الدمام 0552854516" class="floating-hero-img" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
-          </picture>
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div>
+        <h1 data-ar="فني مطابخ بالدمام" data-en="Kitchen technician in Dammam">فني مطابخ بالدمام</h1>
+        <p data-ar="نصلح مطبخك في مكانه، أو نفكه وننقله ونركبه. أرسل صورة العطل على واتساب ونتفق على الموعد." data-en="We repair your kitchen in place, or dismantle, move and refit it. Send a photo on WhatsApp and we will agree on a time.">نصلح مطبخك في مكانه، أو نفكه وننقله ونركبه. أرسل صورة العطل على واتساب ونتفق على الموعد.</p>
+        <div class="home-hero-actions">
+          <a href="https://wa.me/966552854516?text=مرحباً، أود إرسال صورة عطل المطبخ" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" data-ar="أرسل صورة العطل" data-en="Send a photo">أرسل صورة العطل</a>
+          <a href="tel:+966552854516" class="btn btn-secondary btn-lg" data-ar="اتصل 0552854516" data-en="Call 0552854516">اتصل 0552854516</a>
         </div>
+        <a href="/testimonials/" class="home-rating" data-ar={ratingAr} data-en={ratingEn}>{ratingAr}</a>
       </div>
-
-      <!-- Trust Badges -->
-      <div class="hero-features">
-        <div class="feat-item">
-          <span class="feat-icon">⚡</span>
-          <span data-ar="وصول سريع لموقعك" data-en="Fast On-Site Arrival">وصول سريع لموقعك</span>
-        </div>
-        <div class="feat-item">
-          <span class="feat-icon">🔧</span>
-          <span data-ar="قطع غيار ومفصلات أصلية" data-en="Original Spare Hinges">قطع غيار ومفصلات أصلية</span>
-        </div>
-        <div class="feat-item">
-          <span class="feat-icon">🕐</span>
-          <span data-ar="عمل يومي 7 ص - 2 بعد منتصف الليل" data-en="Daily 7 AM - 2 AM">عمل يومي 7 ص - 2 بعد منتصف الليل</span>
-        </div>
-      </div>
+      <picture>
+        <source type="image/webp" srcset="/img/kitchen-work-12-1400.webp 1400w, /img/kitchen-work-12-900.webp 900w, /img/kitchen-work-12-600.webp 600w, /img/kitchen-work-12-400.webp 400w" sizes="(max-width: 900px) 92vw, 560px" />
+        <img src="/img/kitchen-work-12-900.jpg" alt="مطبخ رمادي بزاوية ومكان مفتوح للفرن المدمج" class="home-hero-img" width="900" height="541" loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
     </div>
   </section>
 
-  <!-- TRUST STATS SECTION -->
-  <section class="section section-stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card card">
-          <span class="stat-num">+1500</span>
-          <span class="stat-label" data-ar="مطبخ تم صيانته بنجاح" data-en="Kitchens Successfully Repaired">مطبخ تم صيانته بنجاح</span>
-        </div>
-        <div class="stat-card card">
-          <span class="stat-num">+10</span>
-          <span class="stat-label" data-ar="سنوات من الخبرة العملية" data-en="Years of Hands-on Experience">سنوات من الخبرة العملية</span>
-        </div>
-        <div class="stat-card card">
-          <span class="stat-num">30</span>
-          <span class="stat-label" data-ar="دقيقة متوسط سرعة الوصول" data-en="Minutes Average Response">دقيقة متوسط سرعة الوصول</span>
-        </div>
-        <div class="stat-card card">
-          <span class="stat-num">100%</span>
-          <span class="stat-label" data-ar="ضمان دقة العمل والرضا" data-en="Satisfaction Guaranteed">ضمان دقة العمل والرضا</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BRANDED DIGITAL CARD SECTION -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-ar="بطاقة التواصل والاعتماد الرسمية" data-en="Official Business & Contact Card">بطاقة التواصل والاعتماد الرسمية</h2>
-        <p class="section-subtitle" data-ar="احفظ بيانات الفني المعتمد على هاتفك وتواصل معنا بضغطة زر واحدة" data-en="Save our certified technician details on your mobile and contact us instantly">احفظ بيانات الفني المعتمد على هاتفك وتواصل معنا بضغطة زر واحدة</p>
-      </div>
-      <IdentityCard />
-    </div>
-  </section>
-
-  <!-- SERVICES OVERVIEW SECTION -->
   <section class="section" id="kitchen-services">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" data-ar="خدمات فني المطابخ الشاملة في الدمام والشرقية" data-en="Comprehensive Kitchen Technician Services in Dammam">خدمات فني المطابخ الشاملة في الدمام والشرقية</h2>
-        <p class="section-subtitle" data-ar="نقدم حلولاً متكاملة تشمل كافة متطلبات المطابخ: صيانة، فك وتركيب، تعديل وقص، رخام، ومفصلات" data-en="Integrated solutions covering all kitchen requirements: repair, installation, resizing, countertops & hardware">نقدم حلولاً متكاملة تشمل كافة متطلبات المطابخ: صيانة، فك وتركيب، تعديل وقص، رخام، ومفصلات</p>
+        <h2 class="section-title" data-ar="ماذا يحتاج مطبخك؟" data-en="What does your kitchen need?">ماذا يحتاج مطبخك؟</h2>
       </div>
-
-      <div class="grid-4 services-main-grid">
-        <!-- Service 1 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
+      <div class="grid-3">
+        {services.map((s) => (
+          <a href={s.href} class="card home-service">
             <picture>
-            <source type="image/webp" srcset="/img/kitchen-maintenance-technician-dammam-1400.webp 1400w, /img/kitchen-maintenance-technician-dammam-900.webp 900w, /img/kitchen-maintenance-technician-dammam-600.webp 600w, /img/kitchen-maintenance-technician-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-maintenance-technician-dammam-900.jpg" srcset="/img/kitchen-maintenance-technician-dammam-1400.jpg 1400w, /img/kitchen-maintenance-technician-dammam-900.jpg 900w, /img/kitchen-maintenance-technician-dammam-600.jpg 600w, /img/kitchen-maintenance-technician-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="فني صيانة مطابخ بالدمام ألمنيوم وخشب" class="srv-thumb" width="400" height="225" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="فني صيانة مطابخ بالدمام" data-en="Kitchen Maintenance Technician">فني صيانة مطابخ بالدمام</h3>
-            <p data-ar="صيانة شاملة لمطابخ الألمنيوم والخشب الطبيعي والصاج والكلادينج، معالجة اهتزاز الكبائن والأبواب الساقطة وتدعيم الهيكل بالكامل." data-en="Comprehensive maintenance for aluminum, wood, and cladding kitchens, stabilizing cabinets and fixing sagging doors.">صيانة شاملة لمطابخ الألمنيوم والخشب الطبيعي والصاج والكلادينج، معالجة اهتزاز الكبائن والأبواب الساقطة وتدعيم الهيكل بالكامل.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في خدمة فني صيانة مطابخ بالدمام" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب صيانة فورية" data-en="Request Repair">طلب صيانة فورية</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 2 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-fitout-dammam-1400.webp 1400w, /img/kitchen-fitout-dammam-900.webp 900w, /img/kitchen-fitout-dammam-600.webp 600w, /img/kitchen-fitout-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-fitout-dammam-900.jpg" srcset="/img/kitchen-fitout-dammam-1400.jpg 1400w, /img/kitchen-fitout-dammam-900.jpg 900w, /img/kitchen-fitout-dammam-600.jpg 600w, /img/kitchen-fitout-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="فك وتركيب ونقل مطابخ بالدمام" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="فك وتركيب ونقل المطابخ" data-en="Kitchen Dismantling & Moving">فك وتركيب ونقل المطابخ</h3>
-            <p data-ar="فك المطبخ باحترافية ونقله بأمان وإعادة تركيبه في منزلك الجديد مع تعديل وتطابق المقاسات والزوايا بدقة تامة." data-en="Careful kitchen dismantling, safe transport, and precise re-installation fitting new room dimensions perfectly.">فك المطبخ باحترافية ونقله بأمان وإعادة تركيبه في منزلك الجديد مع تعديل وتطابق المقاسات والزوايا بدقة تامة.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في خدمة فك وتركيب ونقل مطبخ" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب فك وتركيب" data-en="Book Moving">طلب فك وتركيب</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-10-1400.webp 1400w, /img/kitchen-project-10-900.webp 900w, /img/kitchen-project-10-600.webp 600w, /img/kitchen-project-10-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-project-10-900.jpg" srcset="/img/kitchen-project-10-1400.jpg 1400w, /img/kitchen-project-10-900.jpg 900w, /img/kitchen-project-10-600.jpg 600w, /img/kitchen-project-10-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="تعديل وقص وتفصيل دواليب المطابخ" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="تعديل وقص وتفصيل المطابخ" data-en="Kitchen Customizing & Cutting">تعديل وقص وتفصيل المطابخ</h3>
-            <p data-ar="قص وتعديل مقاسات الدواليب لتناسب الأجهزة الحديثة (غسالة أطباق، فرن مدمج، ثلاجة)، وتفصيل كبائن إضافية بنفس اللون." data-en="Resizing cabinets for modern built-in appliances, adjusting layout and fabricating matching extra units.">قص وتعديل مقاسات الدواليب لتناسب الأجهزة الحديثة (غسالة أطباق، فرن مدمج، ثلاجة)، وتفصيل كبائن إضافية بنفس اللون.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في خدمة تعديل وقص المطبخ" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب تعديل وقص" data-en="Request Modification">طلب تعديل وقص</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 4 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-11-1400.webp 1400w, /img/kitchen-project-11-900.webp 900w, /img/kitchen-project-11-600.webp 600w, /img/kitchen-project-11-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-project-11-900.jpg" srcset="/img/kitchen-project-11-1400.jpg 1400w, /img/kitchen-project-11-900.jpg 900w, /img/kitchen-project-11-600.jpg 600w, /img/kitchen-project-11-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="تغيير وصيانة رخام المطابخ بالدمام" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="تغيير وصيانة رخام المطابخ" data-en="Countertop Repair & Replacement">تغيير وصيانة رخام المطابخ</h3>
-            <p data-ar="تبديل الرخام القديم أو المكسور برخام صناعي أو طبيعي وجرانيت عالي الجودة، معالجة فواصل السيليكون وفتحات المغاسل." data-en="Replacing cracked countertops with premium artificial or natural granite, resealing joints and sink cutouts.">تبديل الرخام القديم أو المكسور برخام صناعي أو طبيعي وجرانيت عالي الجودة، معالجة فواصل السيليكون وفتحات المغاسل.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في تغيير وصيانة رخام المطبخ" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب صيانة رخام" data-en="Request Countertop">طلب صيانة رخام</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 5 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-01-1400.webp 1400w, /img/kitchen-project-01-900.webp 900w, /img/kitchen-project-01-600.webp 600w, /img/kitchen-project-01-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-project-01-900.jpg" srcset="/img/kitchen-project-01-1400.jpg 1400w, /img/kitchen-project-01-900.jpg 900w, /img/kitchen-project-01-600.jpg 600w, /img/kitchen-project-01-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="صيانة وإصلاح المفصلات بالدمام" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="إصلاح وتبديل مفصلات هيدروليك" data-en="Hydraulic Hinges Replacement">إصلاح وتبديل مفصلات هيدروليك</h3>
-            <p data-ar="إعادة ضبط ووزن المفصلات المرتخية وتبديلها بمفصلات هيدروليك إيطالية وألمانية ناعمة الإغلاق (Soft-Close) تمنع الضجيج والارتطام." data-en="Re-aligning loose hinges and upgrading to heavy-duty soft-close hydraulic European hinges.">إعادة ضبط ووزن المفصلات المرتخية وتبديلها بمفصلات هيدروليك إيطالية وألمانية ناعمة الإغلاق (Soft-Close) تمنع الضجيج والارتطام.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في خدمة صيانة المفصلات" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب صيانة مفصلات" data-en="Request Hinges">طلب صيانة مفصلات</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 6 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-03-1400.webp 1400w, /img/kitchen-project-03-900.webp 900w, /img/kitchen-project-03-600.webp 600w, /img/kitchen-project-03-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-project-03-900.jpg" srcset="/img/kitchen-project-03-1400.jpg 1400w, /img/kitchen-project-03-900.jpg 900w, /img/kitchen-project-03-600.jpg 600w, /img/kitchen-project-03-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="إصلاح واستبدال سحابات الأدراج" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="إصلاح واستبدال سحابات الأدراج" data-en="Drawer Slides Repair">إصلاح واستبدال سحابات الأدراج</h3>
-            <p data-ar="حل مشكلة الأدراج العالقة أو الساقطة وتغيير السكك التالفة بسكك رولمان بلي متينة ذات سحب سلس وتحمل أوزان ثقيلة." data-en="Fixing jammed drawers and installing heavy-duty ball-bearing full-extension drawer runners.">حل مشكلة الأدراج العالقة أو الساقطة وتغيير السكك التالفة بسكك رولمان بلي متينة ذات سحب سلس وتحمل أوزان ثقيلة.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في إصلاح سحابات الأدراج" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب صيانة أدراج" data-en="Request Slides">طلب صيانة أدراج</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 7 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-12-1400.webp 1400w, /img/kitchen-project-12-900.webp 900w, /img/kitchen-project-12-600.webp 600w, /img/kitchen-project-12-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-project-12-900.jpg" srcset="/img/kitchen-project-12-1400.jpg 1400w, /img/kitchen-project-12-900.jpg 900w, /img/kitchen-project-12-600.jpg 600w, /img/kitchen-project-12-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="تركيب وصيانة مطابخ إيكيا والجاهزة بالدمام" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="تركيب وصيانة مطابخ إيكيا والجاهزة" data-en="IKEA & Modular Kitchen Assembly">تركيب وصيانة مطابخ إيكيا والجاهزة</h3>
-            <p data-ar="فني خبير في تجميع وتركيب مطابخ إيكيا والمطابخ التركية والصينية الجاهزة، مع التثبيت الآمن والوزن المتناسق بالجدار." data-en="Expert assembly and fitting of IKEA and modular pre-fabricated kitchens with solid wall anchoring.">فني خبير في تجميع وتركيب مطابخ إيكيا والمطابخ التركية والصينية الجاهزة، مع التثبيت الآمن والوزن المتناسق بالجدار.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في تركيب وصيانة مطبخ ايكيا" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب تركيب إيكيا" data-en="Book IKEA Assembly">طلب تركيب إيكيا</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 8 -->
-        <div class="card service-card">
-          <div class="srv-img-box">
-            <picture>
-            <source type="image/webp" srcset="/img/kitchen-project-06-1400.webp 1400w, /img/kitchen-project-06-900.webp 900w, /img/kitchen-project-06-600.webp 600w, /img/kitchen-project-06-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" />
-            <img src="/img/kitchen-project-06-900.jpg" srcset="/img/kitchen-project-06-1400.jpg 1400w, /img/kitchen-project-06-900.jpg 900w, /img/kitchen-project-06-600.jpg 600w, /img/kitchen-project-06-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px" alt="تجديد واجهات المطبخ ورش دواليب بالدمام" class="srv-thumb" width="400" height="400" loading="lazy" decoding="async" />
-          </picture>
-          </div>
-          <div class="srv-card-body">
-            <h3 data-ar="تجديد واجهات المطبخ ورش الدواليب" data-en="Kitchen Refacing & Cabinet Painting">تجديد واجهات المطبخ ورش الدواليب</h3>
-            <p data-ar="تجديد المطبخ القديم بالكامل: تغيير الأبواب والواجهات، دهان ورش الدواليب بأحدث الألوان، وتغيير المقابض والأرفف المتهالكة." data-en="Full kitchen makeover: replacing cabinet doors, spray-painting cabinets in modern finishes, and new handles.">تجديد المطبخ القديم بالكامل: تغيير الأبواب والواجهات، دهان ورش الدواليب بأحدث الألوان، وتغيير المقابض والأرفف المتهالكة.</p>
-            <a href="https://wa.me/966552854516?text=أرغب في تجديد واجهات المطبخ ورش الدواليب" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              <span data-ar="طلب تجديد شامل" data-en="Request Overhaul">طلب تجديد شامل</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="services-footer-cta">
-        <a href="/services/" class="btn btn-primary btn-lg">
-          <span data-ar="استعراض كافة تفاصيل خدمات المطابخ" data-en="View All Kitchen Services in Detail">استعراض كافة تفاصيل خدمات المطابخ</span>
-        </a>
+              <source type="image/webp" srcset={`/img/${s.photo}-900.webp 900w, /img/${s.photo}-600.webp 600w, /img/${s.photo}-400.webp 400w`} sizes="(max-width: 768px) 92vw, 370px" />
+              <img src={`/img/${s.photo}-600.jpg`} alt={s.alt} width="600" height="361" loading="lazy" decoding="async" />
+            </picture>
+            <h3 data-ar={s.ar} data-en={s.en}>{s.ar}</h3>
+            <p data-ar={s.textAr} data-en={s.textEn}>{s.textAr}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- SEO COMPREHENSIVE LOCAL GUIDE SECTION -->
-  <section class="section section-alt seo-guide-section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-ar="دليل خدمات فني المطابخ بالدمام والمنطقة الشرقية" data-en="Dammam Kitchen Services & Technician Guide">دليل خدمات فني المطابخ بالدمام والمنطقة الشرقية</h2>
-        <p class="section-subtitle" data-ar="كل ما تبحث عنه لمطبخك: الصيانة المنزلية السريعة، الفك والتركيب، وقص وتعديل الدواليب والرخام" data-en="Everything for your kitchen: fast home repair, dismantling, moving, resizing, and countertop fixes">كل ما تبحث عنه لمطبخك: الصيانة المنزلية السريعة، الفك والتركيب، وقص وتعديل الدواليب والرخام</p>
-      </div>
-
-      <div class="grid-2 seo-guide-grid">
-        <div class="card guide-card">
-          <div class="guide-icon">👨‍🔧</div>
-          <h3 data-ar="لماذا تختار فني مطابخ محترف بالدمام؟" data-en="Why Hire a Professional Kitchen Technician in Dammam?">لماذا تختار فني مطابخ محترف بالدمام؟</h3>
-          <p data-ar="المطبخ هو قلب المنزل، وأي خلل في مفصلات الدواليب، أو انسداد السحابات، أو تسرب المياه أسفل حوض الجلي يسبب إزعاجاً يومياً كبيراً. بدلاً من استبدال المطبخ وتكبد آلاف الريالات، يقدم فني مطابخ الدمام حلولاً هندسية فورية تعيد مطبخك كالجديد تماماً بأسعار اقتصادية وجودة تضمن راحة بالك لسنوات." data-en="The kitchen is the core of any home. Professional repair solves door sagging, stuck drawers, and sink leaks without the expensive burden of buying a whole new kitchen.">المطبخ هو قلب المنزل، وأي خلل في مفصلات الدواليب، أو انسداد السحابات، أو تسرب المياه أسفل حوض الجلي يسبب إزعاجاً يومياً كبيراً. بدلاً من استبدال المطبخ وتكبد آلاف الريالات، يقدم فني مطابخ الدمام حلولاً هندسية فورية تعيد مطبخك كالجديد تماماً بأسعار اقتصادية وجودة تضمن راحة بالك لسنوات.</p>
-        </div>
-
-        <div class="card guide-card">
-          <div class="guide-icon">🚚</div>
-          <h3 data-ar="فك وتركيب ونقل المطابخ مع التعديل الهندسي" data-en="Kitchen Moving, Dismantling & Custom Fitting">فك وتركيب ونقل المطابخ مع التعديل الهندسي</h3>
-          <p data-ar="عند الانتقال إلى شقة أو فيلا جديدة في الدمام أو الخبر، يواجه الكثير مشكلة عدم تطابق مقاسات المطبخ القديم مع المكان الجديد. يقوم فني المطابخ بفك المطبخ بدقة، نقله بأمان، وإعادة تجميعه مع قص وتعديل الدواليب والكاونترات والرخام بدقة متناهية ليتناسق 100% مع أبعاد الجدران وتمديدات السباكة والغاز." data-en="When relocating in Dammam or Khobar, we dismantle, safely transport, and re-assemble your kitchen while customizing dimensions to match your new layout flawlessly.">عند الانتقال إلى شقة أو فيلا جديدة في الدمام أو الخبر، يواجه الكثير مشكلة عدم تطابق مقاسات المطبخ القديم مع المكان الجديد. يقوم فني المطابخ بفك المطبخ بدقة، نقله بأمان، وإعادة تجميعه مع قص وتعديل الدواليب والكاونترات والرخام بدقة متناهية ليتناسق 100% مع أبعاد الجدران وتمديدات السباكة والغاز.</p>
-        </div>
-
-        <div class="card guide-card">
-          <div class="guide-icon">🔩</div>
-          <h3 data-ar="صيانة مطابخ الألمنيوم والخشب والصاج والكلادينج" data-en="All Kitchen Materials Repair (Aluminum, Wood, Cladding)">صيانة مطابخ الألمنيوم والخشب والصاج والكلادينج</h3>
-          <p data-ar="نمتلك الخبرة المتخصصة في التعامل مع كافة خامات المطابخ: إصلاح شروخ الألمنيوم، استبدال قطاعات الفايبر والزجاج، معالجة انتفاخ خشب MDF والخشب الطبيعي الناتج عن الرطوبة، تدعيم كبائن الصاج والكلادينج، وتوفير كافة الإكسسوارات والمقابض الأصلية المقاومة للحرارة والصدأ." data-en="Expertise covering aluminum frames, tempered glass panels, swollen MDF or solid wood treatment, sheet-metal cabinets, and heat/rust resistant fittings.">نمتلك الخبرة المتخصصة في التعامل مع كافة خامات المطابخ: إصلاح شروخ الألمنيوم، استبدال قطاعات الفايبر والزجاج، معالجة انتفاخ خشب MDF والخشب الطبيعي الناتج عن الرطوبة، تدعيم كبائن الصاج والكلادينج، وتوفير كافة الإكسسوارات والمقابض الأصلية المقاومة للحرارة والصدأ.</p>
-        </div>
-
-        <div class="card guide-card">
-          <div class="guide-icon">⚡</div>
-          <h3 data-ar="ورشة متنقلة وسرعة استجابة في جميع أحياء الدمام" data-en="Mobile Workshop Covering All Dammam & Eastern Province">ورشة متنقلة وسرعة استجابة في جميع أحياء الدمام</h3>
-          <p data-ar="ورشتنا المتنقلة مجهزة بأحدث أدوات النجارة والألمنيوم وقطع الغيار الإيطالية والألمانية. نغطي حي الشاطئ، الفيصلية، الجلوية، النور، المزروعية، طيبة، ضاحية الملك فهد، العزيزية، الفاخرية، وكافة مدن المنطقة الشرقية (الخبر، الظهران، القطيف، سيهات، الجبيل) مع إتاحة العمل حتى 2:00 بعد منتصف الليل." data-en="Our mobile units carry European hardware and specialized tools, serving Al Shatea, Al Faisaliyah, King Fahd suburb, Khobar, Dhahran, Qatif, and Jubail daily until 2:00 AM.">ورشتنا المتنقلة مجهزة بأحدث أدوات النجارة والألمنيوم وقطع الغيار الإيطالية والألمانية. نغطي حي الشاطئ، الفيصلية، الجلوية، النور، المزروعية، طيبة، ضاحية الملك فهد، العزيزية، الفاخرية، وكافة مدن المنطقة الشرقية (الخبر، الظهران، القطيف، سيهات، الجبيل) مع إتاحة العمل حتى 2:00 بعد منتصف الليل.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- POPULAR SEARCH QUERIES & KEYWORDS CLOUD -->
-  <section class="section seo-keywords-cloud">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-ar="الكلمات المفتاحية وعمليات البحث الأكثر طلباً عن مطابخ الدمام" data-en="Popular Kitchen Search Keywords in Dammam">الكلمات المفتاحية وعمليات البحث الأكثر طلباً عن مطابخ الدمام</h2>
-        <p class="section-subtitle" data-ar="يلبي فني مطابخ الدمام كافة الاستفسارات والخدمات التي يبحث عنها العملاء عبر محرك بحث جوجل" data-en="Covering all frequent user searches and kitchen inquiries across Dammam and Eastern Province">يلبي فني مطابخ الدمام كافة الاستفسارات والخدمات التي يبحث عنها العملاء عبر محرك بحث جوجل</p>
-      </div>
-
-      <div class="keyword-categories">
-        <div class="kw-group">
-          <h3 class="kw-group-title">🔍 كلمات فني ومعلم المطابخ بالدمام:</h3>
-          <div class="kw-tags">
-            <span class="kw-tag">فني مطابخ بالدمام</span>
-            <span class="kw-tag">فني صيانة مطابخ بالدمام</span>
-            <span class="kw-tag">معلم مطابخ بالدمام</span>
-            <span class="kw-tag">نجار مطابخ بالدمام</span>
-            <span class="kw-tag">فني تركيب مطابخ بالدمام</span>
-            <span class="kw-tag">فني فك وتركيب مطابخ بالدمام</span>
-            <span class="kw-tag">فني مطابخ المنيوم بالدمام</span>
-            <span class="kw-tag">فني مطابخ خشب بالدمام</span>
-            <span class="kw-tag">فني تصليح دواليب مطابخ بالدمام</span>
-            <span class="kw-tag">فني تفصيل مطابخ بالدمام</span>
-            <span class="kw-tag">فني تعديل مطابخ بالدمام</span>
-            <span class="kw-tag">فني مطابخ ايكيا بالدمام</span>
-            <span class="kw-tag">افضل فني مطابخ بالدمام</span>
-            <span class="kw-tag">ارخص فني مطابخ بالدمام</span>
-            <span class="kw-tag">رقم فني مطابخ بالدمام 0552854516</span>
-          </div>
-        </div>
-
-        <div class="kw-group">
-          <h3 class="kw-group-title">🛠️ خدمات المطابخ الشاملة:</h3>
-          <div class="kw-tags">
-            <span class="kw-tag">صيانة مطابخ بالدمام</span>
-            <span class="kw-tag">شركة صيانة مطابخ بالدمام</span>
-            <span class="kw-tag">فك وتركيب مطابخ بالدمام</span>
-            <span class="kw-tag">نقل مطابخ بالدمام</span>
-            <span class="kw-tag">تفصيل مطابخ بالدمام</span>
-            <span class="kw-tag">تعديل وقص مطابخ بالدمام</span>
-            <span class="kw-tag">تصليح مطابخ بالدمام</span>
-            <span class="kw-tag">إصلاح مفصلات مطابخ الدمام</span>
-            <span class="kw-tag">تغيير مفصلات هيدروليك</span>
-            <span class="kw-tag">تصليح سحابات ادراج المطبخ</span>
-            <span class="kw-tag">تغيير رخام مطابخ الدمام</span>
-            <span class="kw-tag">رخام صناعي للمطابخ بالدمام</span>
-            <span class="kw-tag">تجديد واجهات المطابخ بالدمام</span>
-            <span class="kw-tag">رش ودهان دواليب المطابخ</span>
-            <span class="kw-tag">صيانة حوض المطبخ وتسريب المياه</span>
-          </div>
-        </div>
-
-        <div class="kw-group">
-          <h3 class="kw-group-title">📍 مدن وأحياء المنطقة الشرقية:</h3>
-          <div class="kw-tags">
-            <span class="kw-tag">مطابخ الدمام</span>
-            <span class="kw-tag">فني مطابخ حي الشاطئ</span>
-            <span class="kw-tag">فني مطابخ حي الفيصلية</span>
-            <span class="kw-tag">فني مطابخ ضاحية الملك فهد</span>
-            <span class="kw-tag">فني مطابخ حي الجلوية</span>
-            <span class="kw-tag">فني مطابخ حي النور</span>
-            <span class="kw-tag">فني مطابخ حي طيبة</span>
-            <span class="kw-tag">فني مطابخ بالخبر</span>
-            <span class="kw-tag">صيانة مطابخ بالخبر</span>
-            <span class="kw-tag">فني مطابخ بالظهران</span>
-            <span class="kw-tag">فني مطابخ بالقطيف</span>
-            <span class="kw-tag">صيانة مطابخ بالقطيف</span>
-            <span class="kw-tag">فني مطابخ بسيهات</span>
-            <span class="kw-tag">فني مطابخ بالجبيل</span>
-            <span class="kw-tag">محلات مطابخ بالدمام والشرقية</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-    </div>
-  </section>
-
-  <!-- PRESENTATION SHOWCASE BANNER -->
   <section class="section section-alt">
-    <div class="container">
-      <div class="presentation-banner-wrap">
-        <picture>
-            <source type="image/webp" srcset="/img/smart-kitchen-project-dammam-1400.webp 1400w, /img/smart-kitchen-project-dammam-900.webp 900w, /img/smart-kitchen-project-dammam-600.webp 600w, /img/smart-kitchen-project-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 1200px" />
-            <img src="/img/smart-kitchen-project-dammam-900.jpg" srcset="/img/smart-kitchen-project-dammam-1400.jpg 1400w, /img/smart-kitchen-project-dammam-900.jpg 900w, /img/smart-kitchen-project-dammam-600.jpg 600w, /img/smart-kitchen-project-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 1200px" alt="تصاميم وصيانة المطابخ الذكية في الدمام" class="presentation-banner-img" width="1200" height="675" loading="lazy" decoding="async" />
-          </picture>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY CHOOSE US SECTION -->
-  <section class="section">
-    <div class="container">
+    <div class="container home-faq">
       <div class="section-header">
-        <h2 class="section-title" data-ar="لماذا تختار فني صيانة مطابخ الدمام؟" data-en="Why Choose Our Dammam Kitchen Technician?">لماذا تختار فني صيانة مطابخ الدمام؟</h2>
-        <p class="section-subtitle" data-ar="نجمع بين الخبرة العميقة وسرعة التنفيذ لتقديم أفضل تجربة صيانة ممكنة" data-en="Combining deep craftsmanship and rapid response for the ultimate maintenance experience">نجمع بين الخبرة العميقة وسرعة التنفيذ لتقديم أفضل تجربة صيانة ممكنة</p>
+        <h2 class="section-title" data-ar="أسئلة العملاء عن صيانة وتركيب المطابخ" data-en="Customer questions about kitchen repair and installation">أسئلة العملاء عن صيانة وتركيب المطابخ</h2>
       </div>
-
-      <div class="grid-4">
-        <div class="card why-card">
-          <div class="why-icon">🚀</div>
-          <h4 data-ar="سرعة في الحضور" data-en="Rapid On-Site Arrival">سرعة في الحضور</h4>
-          <p data-ar="نصل إلى موقعك في الدمام ومحيطها بأسرع وقت ممكن بعد تأكيد الطلب." data-en="We arrive at your location in Dammam and neighboring cities promptly after booking.">نصل إلى موقعك في الدمام ومحيطها بأسرع وقت ممكن بعد تأكيد الطلب.</p>
-        </div>
-
-        <div class="card why-card">
-          <div class="why-icon">🛡️</div>
-          <h4 data-ar="قطع غيار مضمونة" data-en="Guaranteed Hardware">قطع غيار مضمونة</h4>
-          <p data-ar="نستخدم أجود أنواع المفصلات والسكك المقاومة للصدأ والتآكل لسنوات طويلة." data-en="We use premium rust-resistant hinges and hardware built to last for years.">نستخدم أجود أنواع المفصلات والسكك المقاومة للصدأ والتآكل لسنوات طويلة.</p>
-        </div>
-
-        <div class="card why-card">
-          <div class="why-icon">⏰</div>
-          <h4 data-ar="تغطية حتى الفجر" data-en="Late Night Availability">تغطية حتى الفجر</h4>
-          <p data-ar="نعمل حتى الساعة 2:00 بعد منتصف الليل لمساعدتكم في أي وقت يناسبكم." data-en="Available until 2:00 AM daily to assist you at your most convenient time.">نعمل حتى الساعة 2:00 بعد منتصف الليل لمساعدتكم في أي وقت يناسبكم.</p>
-        </div>
-
-        <div class="card why-card">
-          <div class="why-icon">⭐</div>
-          <h4 data-ar="إتقان ونظافة تامة" data-en="Mastery & Cleanliness">إتقان ونظافة تامة</h4>
-          <p data-ar="نحافظ على نظافة وترتيب المطبخ أثناء وبعد الانتهاء من أعمال الصيانة." data-en="We maintain strict cleanliness in your kitchen during and after completing all repairs.">نحافظ على نظافة وترتيب المطبخ أثناء وبعد الانتهاء من أعمال الصيانة.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ PREVIEW SECTION -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" data-ar="الأسئلة الشائعة حول صيانة المطابخ" data-en="Frequently Asked Questions">الأسئلة الشائعة حول صيانة المطابخ</h2>
-        <p class="section-subtitle" data-ar="إجابات سريعة وشفافة لأهم تساؤلات عملاء الدمام والمنطقة الشرقية" data-en="Quick and clear answers to our clients' top questions across Dammam and EP">إجابات سريعة وشفافة لأهم تساؤلات عملاء الدمام والمنطقة الشرقية</p>
-      </div>
-
-      <div class="faq-accordion-wrapper">
-        <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span data-ar="ما هي أوقات عمل الفني في الدمام؟" data-en="What are the technician's working hours?">ما هي أوقات عمل الفني في الدمام؟</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p data-ar="نعمل يومياً طوال أيام الأسبوع من الساعة 7:00 صباحاً وحتى الساعة 2:00 بعد منتصف الليل دون انقطاع لتلبية احتياجاتكم العاجلة." data-en="We work daily 7 days a week from 7:00 AM to 2:00 AM without interruption to attend to your maintenance needs.">نعمل يومياً طوال أيام الأسبوع من الساعة 7:00 صباحاً وحتى الساعة 2:00 بعد منتصف الليل دون انقطاع لتلبية احتياجاتكم العاجلة.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span data-ar="هل تغطون كافة أحياء الدمام ومدن الشرقية؟" data-en="Do you cover all Dammam neighborhoods and Eastern Province?">هل تغطون كافة أحياء الدمام ومدن الشرقية؟</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p data-ar="نعم، تغطيتنا تشمل جميع أحياء مدينة الدمام بالإضافة إلى الخبر، الظهران، القطيف، سيهات، عنك، والجبيل." data-en="Yes, our coverage includes all Dammam districts as well as Khobar, Dhahran, Qatif, Saihat, Anak, and Jubail.">نعم، تغطيتنا تشمل جميع أحياء مدينة الدمام بالإضافة إلى الخبر، الظهران، القطيف، سيهات، عنك، والجبيل.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span data-ar="هل يتم الإصلاح في المنزل مباشرة؟" data-en="Is the repair conducted directly at home?">هل يتم الإصلاح في المنزل مباشرة؟</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p data-ar="نعم بالتأكيد، يحضر الفني بكافة المعدات والمفصلات وقطع الغيار ويتم الإصلاح في موقعك فوراً وبأعلى معايير الإتقان." data-en="Yes absolutely, the technician arrives with full tools and spare hinges to complete the repair right at your place.">نعم بالتأكيد، يحضر الفني بكافة المعدات والمفصلات وقطع الغيار ويتم الإصلاح في موقعك فوراً وبأعلى معايير الإتقان.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span data-ar="كيف يمكنني طلب موعد معاينة وصيانة؟" data-en="How do I book an inspection and repair appointment?">كيف يمكنني طلب موعد معاينة وصيانة؟</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p data-ar="بكل سهولة عبر الاتصال بالرقم 0552854516 أو مراسلتنا مباشرة عبر واتساب مع تحديد موقعك ونوع العطل وسيتم التنسيق معك فوراً." data-en="Easily by calling 0552854516 or messaging us on WhatsApp stating your location and issue for instant scheduling.">بكل سهولة عبر الاتصال بالرقم 0552854516 أو مراسلتنا مباشرة عبر واتساب مع تحديد موقعك ونوع العطل وسيتم التنسيق معك فوراً.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-more-link">
-        <a href="/faq/" class="btn btn-outline" data-ar="المزيد من الأسئلة الشائعة ←" data-en="More FAQs →">المزيد من الأسئلة الشائعة ←</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BANNER SECTION -->
-  <section class="section section-dark cta-banner">
-    <div class="container cta-container">
-      <h2 data-ar="مطبخك يستحق أفضل عناية وإصلاح يدوم طويلاً" data-en="Your Kitchen Deserves The Best Care & Lasting Fixes">مطبخك يستحق أفضل عناية وإصلاح يدوم طويلاً</h2>
-      <p data-ar="لا تنتظر حتى تسقط أبواب الخزائن أو تتعطل الأدراج كلياً. تواصل مع الفني المعتمد الآن وسنكون في خدمتك." data-en="Don't wait until cabinet doors fall or drawers break down completely. Contact our certified technician now.">لا تنتظر حتى تسقط أبواب الخزائن أو تتعطل الأدراج كلياً. تواصل مع الفني المعتمد الآن وسنكون في خدمتك.</p>
-      <div class="cta-banner-btns">
-        <a href="https://wa.me/966552854516?text=مرحباً، أود استشارة فني صيانة مطابخ" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" aria-label="واتساب">
-          <span>💬</span>
-          <span data-ar="تواصل واتساب الآن" data-en="WhatsApp Us Now">تواصل واتساب الآن</span>
-        </a>
-        <a href="tel:+966552854516" class="btn btn-primary btn-lg" aria-label="اتصال">
-          <span>📞</span>
-          <span data-ar="اتصال مباشر: 0552854516" data-en="Direct Call: 0552854516">اتصال مباشر: 0552854516</span>
-        </a>
+      {faqs.map((f) => (
+        <article class="home-qa">
+          <h3 data-ar={f.q} data-en={f.qEn}>{f.q}</h3>
+          <p data-ar={f.a} data-en={f.aEn}>{f.a}</p>
+        </article>
+      ))}
+      <div class="home-links">
+        <a href="/faq/" data-ar="كل الأسئلة" data-en="All questions">كل الأسئلة</a>
+        <a href="/areas/" data-ar="مناطق الخدمة" data-en="Service areas">مناطق الخدمة</a>
+        <a href="/gallery/" data-ar="صور أعمالنا" data-en="Our work">صور أعمالنا</a>
       </div>
     </div>
   </section>
@@ -577,683 +155,134 @@ import IdentityCard from '../components/IdentityCard.astro';
 </Layout>
 
 <style>
-/* Hero */
-.hero-section {
-  position: relative;
-  min-height: 90vh;
-  display: flex;
+.home-hero {
+  background: var(--color-secondary-dark);
+  color: #fff;
+  padding: calc(var(--header-height) + 3.5rem) 0 4rem;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
   align-items: center;
-  color: #ffffff;
-  padding: 7.5rem 0 4rem;
-  overflow: hidden;
-  box-shadow: inset 0 -30px 60px rgba(0,0,0,0.4);
 }
 
-/* Floating Real Kitchen Background Image (0552854516.jpg) */
-.hero-bg-image {
-  position: absolute;
-  inset: -35px;
-  background-image: url('/img/kitchen-installation-dammam-1400.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  animation: heroBgFloat 20s ease-in-out infinite alternate;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes heroBgFloat {
-  0% {
-    transform: scale(1.02) translate(0, 0);
-  }
-  50% {
-    transform: scale(1.08) translate(-10px, -15px);
-  }
-  100% {
-    transform: scale(1.04) translate(12px, 10px);
-  }
-}
-
-.hero-bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(16, 21, 29, 0.86) 0%, rgba(36, 22, 18, 0.78) 50%, rgba(16, 22, 31, 0.88) 100%);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
-}
-
-/* Ambient Animated Glowing Light Orbs */
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
-.orb-1 {
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(182, 123, 89, 0.6) 0%, rgba(182, 123, 89, 0) 70%);
-  top: -10%;
-  inset-inline-end: -5%;
-  animation: floatOrb1 14s ease-in-out infinite alternate;
-}
-
-.orb-2 {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(237, 186, 154, 0.45) 0%, rgba(237, 186, 154, 0) 70%);
-  bottom: 0%;
-  inset-inline-start: -10%;
-  animation: floatOrb2 18s ease-in-out infinite alternate;
-}
-
-.orb-3 {
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(74, 118, 168, 0.35) 0%, rgba(74, 118, 168, 0) 70%);
-  top: 35%;
-  inset-inline-start: 35%;
-  animation: floatOrb3 11s ease-in-out infinite alternate;
-}
-
-.hero-grid-pattern {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 32px 32px;
-  opacity: 0.35;
-}
-
-@keyframes floatOrb1 {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(-40px, 50px) scale(1.15); }
-  100% { transform: translate(30px, -20px) scale(0.95); }
-}
-
-@keyframes floatOrb2 {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(50px, -40px) scale(1.12); }
-  100% { transform: translate(-20px, 30px) scale(0.9); }
-}
-
-@keyframes floatOrb3 {
-  0%   { transform: scale(1) translate(0, 0); opacity: 0.3; }
-  50%  { transform: scale(1.25) translate(25px, -25px); opacity: 0.6; }
-  100% { transform: scale(0.95) translate(-20px, 20px); opacity: 0.35; }
-}
-
-@keyframes heroGradientFlow {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* =========================================
-   Small Floating Kitchen Repair Icons
-   ========================================= */
-.floating-tool {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--color-accent);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.3);
-  pointer-events: auto;
-  cursor: pointer;
-  transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease;
-  z-index: 2;
-}
-
-.floating-tool:hover {
-  transform: scale(1.2) rotate(15deg) !important;
-  color: #ffffff;
-  background: rgba(182, 123, 89, 0.35);
-  box-shadow: 0 14px 30px rgba(182, 123, 89, 0.4);
-}
-
-/* Specific Positions & Independent Floating Keyframes */
-.tool-hinge {
-  top: 14%;
-  inset-inline-start: 7%;
-  animation: floatToolA 7s ease-in-out infinite;
-}
-
-.tool-wrench {
-  top: 22%;
-  inset-inline-end: 8%;
-  animation: floatToolB 8.5s ease-in-out infinite;
-}
-
-.tool-screw {
-  top: 52%;
-  inset-inline-start: 4%;
-  animation: floatToolC 9s ease-in-out infinite;
-}
-
-.tool-drawer {
-  top: 58%;
-  inset-inline-end: 5%;
-  animation: floatToolD 7.5s ease-in-out infinite;
-}
-
-.tool-ruler {
-  bottom: 22%;
-  inset-inline-start: 8%;
-  animation: floatToolB 10s ease-in-out infinite;
-}
-
-.tool-driver {
-  bottom: 18%;
-  inset-inline-end: 9%;
-  animation: floatToolA 8s ease-in-out infinite;
-}
-
-.tool-sparkle {
-  top: 10%;
-  inset-inline-end: 24%;
-  width: 38px;
-  height: 38px;
-  color: #fce588;
-  animation: floatToolC 6.5s ease-in-out infinite;
-}
-
-.tool-door {
-  top: 8%;
-  inset-inline-start: 22%;
-  width: 40px;
-  height: 40px;
-  animation: floatToolD 8.5s ease-in-out infinite;
-}
-
-@keyframes floatToolA {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-18px) rotate(8deg);
-  }
-}
-
-@keyframes floatToolB {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(16px) rotate(-10deg);
-  }
-}
-
-@keyframes floatToolC {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(12px, -15px) rotate(12deg);
-  }
-}
-
-@keyframes floatToolD {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(-14px, -14px) rotate(-8deg);
-  }
-}
-
-@media (max-width: 768px) {
-  .floating-tool {
-    width: 36px;
-    height: 36px;
-    opacity: 0.75;
-  }
-  .floating-tool svg {
-    width: 16px;
-    height: 16px;
-  }
-  .tool-hinge { top: 6%; inset-inline-start: 4%; }
-  .tool-wrench { top: 6%; inset-inline-end: 4%; }
-  .tool-sparkle { display: none; }
-  .tool-door { display: none; }
-}
-
-.hero-container {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  max-width: 1100px;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  padding: 0.4rem 1.2rem;
-  border-radius: 50px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  background: #25D366;
-  border-radius: 50%;
-  animation: pulseDot 2s infinite;
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.3); }
-}
-
-.hero-title {
+.home-hero h1 {
   font-size: 3rem;
-  font-weight: 900;
-  line-height: 1.25;
-  margin-bottom: 1.25rem;
-  color: #ffffff;
+  margin-bottom: 1rem;
 }
 
-.hero-desc {
-  font-size: 1.15rem;
-  line-height: 1.8;
+.home-hero p {
+  font-size: 1.2rem;
+  line-height: 1.85;
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: 2rem;
-  max-width: 820px;
-  margin-inline: auto;
 }
 
-.hero-actions {
+.home-hero-actions {
   display: flex;
-  justify-content: center;
-  gap: 1.25rem;
   flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-
-/* FLOATING WIDE BANNER - UNCROPPED (100% VISIBLE WITH NO CROPPING) */
-.floating-hero-showcase {
-  max-width: 1050px;
-  margin: 0 auto 3rem;
-  animation: floatBanner 4s ease-in-out infinite;
-  perspective: 1000px;
-}
-
-.floating-hero-frame {
-  border-radius: var(--border-radius-xl);
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.2);
-  background: #251714;
-}
-
-.floating-hero-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  /* NO CROPPING - Entire image with all text is 100% visible */
-  object-fit: contain;
-}
-
-@keyframes floatBanner {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.hero-features {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding-top: 2rem;
-}
-
-.feat-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
-}
-
-.feat-icon {
-  font-size: 1.25rem;
-}
-
-/* Stats */
-.section-stats {
-  padding: 3rem 0;
-  margin-top: -2.5rem;
-  position: relative;
-  z-index: 2;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.stat-card {
-  text-align: center;
-  padding: 1.75rem 1rem;
-}
-
-.stat-num {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 900;
-  color: var(--color-primary);
-  margin-bottom: 0.35rem;
-}
-
-.stat-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-/* Services */
-.service-card {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  overflow: hidden;
-}
-
-.srv-img-box {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  position: relative;
-  background: var(--bg-section-alt);
-}
-
-.srv-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.service-card:hover .srv-thumb {
-  transform: scale(1.05);
-}
-
-.srv-card-body {
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.service-card h3 {
-  color: var(--color-secondary);
-  margin-bottom: 0.75rem;
-}
-
-[data-theme="dark"] .service-card h3 {
-  color: var(--color-accent);
-}
-
-.service-card p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
-  flex-grow: 1;
-  text-align: start;
-}
-
-.services-footer-cta {
-  text-align: center;
-  margin-top: 3rem;
-}
-
-/* Presentation Showcase Banner */
-.presentation-banner-wrap {
-  border-radius: var(--border-radius-xl);
-  overflow: hidden;
-  box-shadow: 0 16px 48px rgba(58, 37, 32, 0.15);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-}
-
-.presentation-banner-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-/* Why choose us */
-.why-card {
-  text-align: center;
-}
-
-.why-icon {
-  font-size: 2.2rem;
-  margin-bottom: 0.75rem;
-}
-
-.why-card h4 {
-  color: var(--color-secondary);
-  margin-bottom: 0.5rem;
-}
-
-[data-theme="dark"] .why-card h4 {
-  color: var(--color-accent);
-}
-
-.why-card p {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-/* FAQ Accordion */
-.faq-accordion-wrapper {
-  max-width: 800px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
   gap: 1rem;
 }
 
-.faq-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  transition: var(--transition);
-}
-
-.faq-item.open {
-  border-color: var(--color-primary);
-}
-
-.faq-question {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 1.5rem;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-align: start;
-  background: transparent;
-}
-
-.faq-icon {
-  font-size: 1.5rem;
-  color: var(--color-primary);
-  line-height: 1;
-  transition: transform 0.3s ease;
-}
-
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s ease;
-  padding: 0 1.5rem;
-}
-
-.faq-answer p {
-  padding-bottom: 1.25rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  font-size: 0.95rem;
-}
-
-.faq-more-link {
-  text-align: center;
-  margin-top: 2rem;
-}
-
-/* CTA Banner */
-.cta-banner {
-  text-align: center;
-  padding: 5rem 0;
-}
-
-.cta-container {
-  max-width: 760px;
-}
-
-.cta-container h2 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-
-.cta-container p {
-  font-size: 1.1rem;
-  opacity: 0.9;
-  margin-bottom: 2rem;
-}
-
-.cta-banner-btns {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-/* Guide Section */
-.seo-guide-grid {
-  gap: 1.5rem;
-}
-
-.guide-card {
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.guide-icon {
-  font-size: 2.25rem;
-  margin-bottom: 0.75rem;
-}
-
-.guide-card h3 {
-  color: var(--color-secondary);
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
-}
-
-[data-theme="dark"] .guide-card h3 {
-  color: var(--color-accent);
-}
-
-.guide-card p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-/* Keywords Cloud */
-.keyword-categories {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.kw-group {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.kw-group-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-secondary);
-  margin-bottom: 1rem;
-}
-
-[data-theme="dark"] .kw-group-title {
-  color: var(--color-accent);
-}
-
-.kw-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.kw-tag {
+.home-rating {
   display: inline-block;
-  background: var(--bg-alt, rgba(182, 123, 89, 0.08));
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  padding: 0.4rem 0.85rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: var(--transition);
+  margin-top: 1.5rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
-.kw-tag:hover {
-  background: var(--color-primary);
-  color: #ffffff;
-  border-color: var(--color-primary);
-  transform: translateY(-2px);
+.home-hero .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* Mobile responsive */
+.home-hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-lg);
+}
+
+.home-service {
+  display: block;
+  padding: 0 0 1.5rem;
+  overflow: hidden;
+}
+
+.home-service img {
+  width: 100%;
+  height: auto;
+}
+
+.home-service h3 {
+  color: var(--color-secondary);
+  margin: 1.25rem 1.5rem 0.35rem;
+}
+
+:global([data-theme="dark"]) .home-service h3 {
+  color: var(--color-accent);
+}
+
+.home-service p {
+  color: var(--text-secondary);
+  margin: 0 1.5rem;
+}
+
+.home-faq {
+  max-width: 820px;
+}
+
+.home-qa {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.home-qa h3 {
+  color: var(--color-secondary);
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+:global([data-theme="dark"]) .home-qa h3 {
+  color: var(--color-accent);
+}
+
+.home-qa p {
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin-top: 2rem;
+  font-weight: 700;
+}
+
+.home-links a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+:global([data-theme="dark"]) .home-links a {
+  color: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+  .home-hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
 @media (max-width: 768px) {
-  .hero-title { font-size: 1.85rem; }
-  .hero-desc { font-size: 1rem; }
-  .hero-features { flex-direction: column; gap: 1rem; align-items: center; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-card { text-align: center; }
-  .service-card p { text-align: center; }
-  .faq-question { text-align: center; justify-content: center; gap: 1rem; }
+  .home-hero { padding: calc(var(--header-height) + 1.75rem) 0 2.5rem; }
+  .home-hero h1 { font-size: 2.1rem; }
+  .home-hero p { font-size: 1.05rem; margin-bottom: 1.5rem; }
+  .home-hero-actions { flex-direction: column; }
+  .home-rating { display: block; text-align: center; }
+  .home-qa h3, .home-qa p { text-align: start; }
 }
 </style>

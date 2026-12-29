@@ -7,8 +7,7 @@
    Font: Tajawal (Google Fonts)
    ========================================= */
 
-/* Google Fonts - Tajawal */
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+/* Tajawal is loaded from Layout.astro so it does not block this stylesheet. */
 
 /* =========================================
    CSS Variables - Light Mode
@@ -28,7 +27,6 @@
   --bg-header: rgba(251, 248, 245, 0.95);
   --bg-footer: #251714;
   --bg-section-alt: #F3EAE3;
-  /* Modern Dynamic Animated Hero Gradient */
   --bg-hero: linear-gradient(-45deg, #1A1F2C, #2E1D18, #4D2D20, #1D2A3A, #3A2218);
   --bg-hero-size: 400% 400%;
 
@@ -100,7 +98,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
@@ -226,7 +223,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(182, 123, 89, 0.45);
 }
 
@@ -237,7 +233,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
 
 .btn-secondary:hover {
   background: var(--color-secondary-dark);
-  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -258,7 +253,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
 }
 
 .btn-whatsapp:hover {
-  transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(37,211,102,0.45);
 }
 
@@ -281,7 +275,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
 }
 
 .card:hover {
-  transform: translateY(-6px);
   box-shadow: var(--shadow-md);
   border-color: var(--color-primary);
 }
@@ -291,8 +284,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
    ========================================= */
 .glass {
   background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -365,8 +356,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, rgba(19, 23, 32, 0.86) 0%, rgba(36, 22, 18, 0.82) 50%, rgba(18, 26, 36, 0.88) 100%);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
   z-index: 1;
 }
 
@@ -390,23 +379,6 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
   margin: 0 auto;
   line-height: 1.8;
   text-shadow: 0 2px 8px rgba(0,0,0,0.35);
-}
-
-@keyframes heroGradientFlow {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes heroGlowPulse {
-  0% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
 }
 
 .page-hero h1 {
@@ -462,6 +434,7 @@ h4 { font-size: var(--font-size-lg); font-weight: 600; }
     width: 100%;
     max-width: 320px;
     margin: 0 auto;
+    white-space: normal;
   }
 
   .card {

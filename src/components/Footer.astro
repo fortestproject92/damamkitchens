@@ -54,12 +54,12 @@ const year = new Date().getFullYear();
         <div class="footer-col">
           <h3 data-ar="خدماتنا" data-en="Our Services">خدماتنا</h3>
           <ul>
-            <li><a href="/services/" data-ar="فني صيانة مطابخ بالدمام" data-en="Kitchen Maintenance Technician">فني صيانة مطابخ بالدمام</a></li>
-            <li><a href="/services/" data-ar="فك وتركيب ونقل مطابخ" data-en="Kitchen Dismantling & Moving">فك وتركيب ونقل مطابخ</a></li>
-            <li><a href="/services/" data-ar="تعديل وقص وتفصيل دواليب" data-en="Cabinet Resizing & Modification">تعديل وقص وتفصيل دواليب</a></li>
-            <li><a href="/services/" data-ar="تغيير وصيانة رخام المطابخ" data-en="Countertop & Marble Repair">تغيير وصيانة رخام المطابخ</a></li>
-            <li><a href="/services/" data-ar="إصلاح مفصلات هيدروليك وسحابات" data-en="Hinges & Drawer Slides Fix">إصلاح مفصلات هيدروليك وسحابات</a></li>
-            <li><a href="/services/" data-ar="صيانة مطابخ إيكيا والجاهزة" data-en="IKEA Kitchen Assembly">صيانة مطابخ إيكيا والجاهزة</a></li>
+            <li><a href="/services/kitchen-maintenance/" data-ar="فني صيانة مطابخ بالدمام" data-en="Kitchen Maintenance Technician">فني صيانة مطابخ بالدمام</a></li>
+            <li><a href="/services/kitchen-moving-installation/" data-ar="فك وتركيب ونقل مطابخ" data-en="Kitchen Dismantling & Moving">فك وتركيب ونقل مطابخ</a></li>
+            <li><a href="/services/kitchen-resizing-carpentry/" data-ar="تعديل وقص وتفصيل دواليب" data-en="Cabinet Resizing & Modification">تعديل وقص وتفصيل دواليب</a></li>
+            <li><a href="/services/kitchen-marble/" data-ar="تغيير وصيانة رخام المطابخ" data-en="Countertop & Marble Repair">تغيير وصيانة رخام المطابخ</a></li>
+            <li><a href="/services/hinges-drawer-slides/" data-ar="إصلاح مفصلات هيدروليك وسحابات" data-en="Hinges & Drawer Slides Fix">إصلاح مفصلات هيدروليك وسحابات</a></li>
+            <li><a href="/services/ikea-ready-kitchens/" data-ar="صيانة مطابخ إيكيا والجاهزة" data-en="IKEA Kitchen Assembly">صيانة مطابخ إيكيا والجاهزة</a></li>
           </ul>
         </div>
 
@@ -101,9 +101,9 @@ const year = new Date().getFullYear();
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <p class="copyright">
-        <span data-ar={`جميع الحقوق محفوظة لـ صيانه مطابخ وإصلاح مفصلات في الدمام © ${year}`}
+        <span data-ar={`جميع الحقوق محفوظة لـ صيانة مطابخ وإصلاح مفصلات في الدمام © ${year}`}
               data-en={`All rights reserved for Kitchen Maintenance & Hinge Repair in Dammam © ${year}`}>
-          {`جميع الحقوق محفوظة لـ صيانه مطابخ وإصلاح مفصلات في الدمام © ${year}`}
+          {`جميع الحقوق محفوظة لـ صيانة مطابخ وإصلاح مفصلات في الدمام © ${year}`}
         </span>
         <span class="sep">|</span>
         <span class="dev-credit">
@@ -209,12 +209,8 @@ const year = new Date().getFullYear();
 
 .footer-col ul li a:hover {
   color: var(--color-accent);
-  transform: translateX(-4px);
 }
 
-[dir="ltr"] .footer-col ul li a:hover {
-  transform: translateX(4px);
-}
 
 .footer-info { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
 
@@ -301,7 +297,6 @@ const year = new Date().getFullYear();
 .fortech-wa-link:hover {
   background: #25D366;
   color: #ffffff;
-  transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(37,211,102,0.3);
 }
 
@@ -319,7 +314,6 @@ const year = new Date().getFullYear();
   .footer-brand p { text-align: center; }
   .footer-contact-quick { align-items: center; }
   .footer-col { text-align: center; }
-  .footer-col ul li a:hover { transform: none; }
   .info-item { justify-content: center; }
   .info-item p { text-align: center; }
 }

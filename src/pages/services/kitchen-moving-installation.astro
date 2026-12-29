@@ -3,9 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingCTA from '../../components/FloatingCTA.astro';
-import IdentityCard from '../../components/IdentityCard.astro';
 
-const siteUrl = 'https://www.damamkitchens.com';
+const siteUrl = 'https://damamkitchens.com';
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -21,7 +20,7 @@ const serviceSchema = {
   ],
   "provider": {
     "@type": "HomeAndConstructionBusiness",
-    "name": "فني مطابخ وصيانة مطابخ بالدمام",
+    "name": "فني مطابخ الدمام",
     "telephone": "+966552854516",
     "url": siteUrl,
     "image": siteUrl + "/img/logo-mark-360.jpg"
@@ -69,7 +68,7 @@ const faqSchema = {
       "name": "كم يستغرق فك وتركيب مطبخ كامل؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "المطبخ المتوسط من 8 إلى 12 وحدة يستغرق عادة يومًا للفك والنقل ويومًا للتركيب. المطابخ الكبيرة أو التي تحتاج تعديلات تفصيل قد تمتد لثلاثة أيام. نعطيك التقدير الواقعي عند القياس."
+        "text": "المطبخ المتوسط من 8 إلى 12 وحدة يستغرق عادة يومًا للفك والنقل ويومًا للتركيب. المطابخ الكبيرة أو التي تحتاج تعديلات تفصيل قد تمتد لثلاثة أيام."
       }
     },
     {
@@ -93,12 +92,12 @@ const faqSchema = {
 ---
 
 <Layout
-  title="فك وتركيب ونقل مطابخ بالدمام | فك وتركيب احترافي 0552854516"
+  title="فك وتركيب ونقل مطابخ بالدمام 0552854516"
   description="فك المطابخ ونقلها وإعادة تركيبها بالدمام بدقة: ترقيم القطع، تغليف الدرف، تعديل المقاسات للمكان الجديد، وإعادة تجميع مطابق للأصل."
   page="services"
-  ogImage="/img/kitchen-fitout-dammam-1400.jpg"
+  ogImage="/img/kitchen-work-15-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={788}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
@@ -106,12 +105,12 @@ const faqSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <section class="page-hero" style="background-image: url('/img/kitchen-fitout-dammam-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-15-900.webp');">
     <div class="container">
       <nav class="crumbs" aria-label="مسار التنقل">
         <a href="/">الرئيسية</a> / <a href="/services/">خدماتنا</a> / <span>فك وتركيب ونقل مطابخ بالدمام</span>
       </nav>
-      <h1>فك وتركيب ونقل مطابخ بالدمام — مطبخك ينتقل سليمًا</h1>
+      <h1>فك وتركيب ونقل مطابخ بالدمام</h1>
       <p>النقل الخاطئ هو السبب الأول لتلف المطابخ عند الانتقال. الترقيم والتغليف والترتيب ليست رفاهية — هي الفرق بين مطبخ يعمل ومطبخ يتحول إلى خشب مكسور.</p>
     </div>
   </section>
@@ -126,7 +125,7 @@ const faqSchema = {
   <section class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">علامات تحتاج فيها هذه الخدمة</h2>
+        <h2 class="section-title">متى تحتاج هذه الخدمة؟</h2>
         <p class="section-subtitle">أعراض شائعة نراها في مطابخ الدمام — كل عرض له سبب مختلف وعلاج مختلف.</p>
       </div>
       <div class="grid-3">
@@ -167,8 +166,7 @@ const faqSchema = {
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">كيف نعمل — أربع مراحل واضحة</h2>
-        <p class="section-subtitle">لا أعمال إضافية دون موافقتك، ولا تسعير غير مكتوب.</p>
+        <h2 class="section-title">كيف يتم العمل؟</h2>
       </div>
       <div class="grid-4">
                 <div class="card step-card">
@@ -199,7 +197,7 @@ const faqSchema = {
     <div class="container">
       <div class="grid-2 split">
         <div>
-          <h2 class="section-title">ماذا يشمل العمل</h2>
+          <h2 class="section-title">ماذا يشمل العمل؟</h2>
           <ul class="checklist">
                         <li>تصوير وترقيم كل وحدة وباب ودرج قبل الفك</li>
             <li>تغليف حواف MDF والأسطح القابلة للخدش</li>
@@ -212,8 +210,8 @@ const faqSchema = {
         </div>
         <div class="split-media">
           <picture>
-            <source type="image/webp" srcset="/img/kitchen-fitout-dammam-1400.webp 1400w, /img/kitchen-fitout-dammam-900.webp 900w, /img/kitchen-fitout-dammam-600.webp 600w, /img/kitchen-fitout-dammam-400.webp 400w" sizes="(max-width: 640px) 92vw, 46vw" />
-            <img src="/img/kitchen-fitout-dammam-900.jpg" srcset="/img/kitchen-fitout-dammam-1400.jpg 1400w, /img/kitchen-fitout-dammam-900.jpg 900w, /img/kitchen-fitout-dammam-600.jpg 600w, /img/kitchen-fitout-dammam-400.jpg 400w" sizes="(max-width: 640px) 92vw, 46vw" alt="فك وتركيب ونقل مطابخ بالدمام بالدمام" width="600" height="600" loading="lazy" decoding="async" class="split-img card" />
+            <source type="image/webp" srcset="/img/kitchen-work-15-1400.webp 1400w, /img/kitchen-work-15-900.webp 900w, /img/kitchen-work-15-600.webp 600w, /img/kitchen-work-15-400.webp 400w" sizes="(max-width: 640px) 92vw, 46vw" />
+            <img src="/img/kitchen-work-15-900.jpg" srcset="/img/kitchen-work-15-1400.jpg 1400w, /img/kitchen-work-15-900.jpg 900w, /img/kitchen-work-15-600.jpg 600w, /img/kitchen-work-15-400.jpg 400w" sizes="(max-width: 640px) 92vw, 46vw" alt="وحدات مطبخ بيج معلقة وأرضية قبل تركيب السطح" width="600" height="361" loading="lazy" decoding="async" class="split-img card" />
           </picture>
         </div>
       </div>
@@ -228,23 +226,23 @@ const faqSchema = {
       </div>
       <div class="faq-list">
                 <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">هل يمكن نقل المطبخ كاملًا بدون تلف؟</button>
+          <h3 class="faq-q">هل يمكن نقل المطبخ كاملًا بدون تلف؟</h3>
           <div class="faq-a"><p>نعم بشرط أن تُفكّ بسلسلة مرقّمة وليس بترتيب عشوائي. المطبخ الذي يُفكّ عشوائيًا تختلط قطعه ثم يُعاد تجميعه على الحدس، فيظهر انحراف يتسع مع الوقت. الترقيم هو ما يحفظ الاستقامة.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">ماذا لو اختلفت مقاسات المطبخ الجديد؟</button>
+          <h3 class="faq-q">ماذا لو اختلفت مقاسات المطبخ الجديد؟</h3>
           <div class="faq-a"><p>هذا هو الوضع الغالب وليس الاستثناء. زوايا الجدران والأعمدة تختلف من شقة لأخرى، لذلك نقيس المكان الجديد قبل يوم التركيب ونحدد التعديلات اللازمة: قص وحدة، إضافة تعبئة، أو تعديل فتحة الحوض والغاز.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">كم يستغرق فك وتركيب مطبخ كامل؟</button>
-          <div class="faq-a"><p>المطبخ المتوسط من 8 إلى 12 وحدة يستغرق عادة يومًا للفك والنقل ويومًا للتركيب. المطابخ الكبيرة أو التي تحتاج تعديلات تفصيل قد تمتد لثلاثة أيام. نعطيك التقدير الواقعي عند القياس.</p></div>
+          <h3 class="faq-q">كم يستغرق فك وتركيب مطبخ كامل؟</h3>
+          <div class="faq-a"><p>المطبخ المتوسط من 8 إلى 12 وحدة يستغرق عادة يومًا للفك والنقل ويومًا للتركيب. المطابخ الكبيرة أو التي تحتاج تعديلات تفصيل قد تمتد لثلاثة أيام.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">هل تفكون أجهزة الغاز والسباكة؟</button>
+          <h3 class="faq-q">هل تفكون أجهزة الغاز والسباكة؟</h3>
           <div class="faq-a"><p>نفك التوصيلات الظاهرة ونعيد تركيبها في المكان الجديد، لكن توصيل الغاز النهائي يحتاج فنيًا معتمدًا من الجهة المختصة. ننسّق ذلك معك ونترك الأجهزة جاهزة للتوصيل.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">هل تنقلون الأجهزة والمطبخ معًا؟</button>
+          <h3 class="faq-q">هل تنقلون الأجهزة والمطبخ معًا؟</h3>
           <div class="faq-a"><p>نقل المطبخ يشمل الوحدات والأبواب والأدراج. الأجهزة الكهربائية — الثلاجة والفرن والغسالة — يمكن نقلها بالتنسيق المسبق.</p></div>
         </div>
       </div>
@@ -269,17 +267,15 @@ const faqSchema = {
   <section class="section">
     <div class="container">
       <div class="cta-box">
-        <h2>تحتاج فك وتركيب ونقل مطابخ بالدمام في الدمام؟</h2>
-        <p>اتصل أو أرسل صورة للمشكلة على واتساب، وسنعطيك تقديرًا واضحًا قبل الحضور.</p>
+        <h2>تحتاج فك وتركيب مطبخ في الدمام؟</h2>
+        <p>اتصل أو أرسل صورة المشكلة على واتساب ونتفق على الموعد.</p>
         <div class="cta-btns">
           <a href="tel:+966552854516" class="btn btn-primary btn-lg">📞 0552854516</a>
-          <a href="https://wa.me/966552854516?text=مرحباً، أحتاج فك وتركيب ونقل مطابخ بالدمام بالدمام" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+          <a href="https://wa.me/966552854516?text=مرحباً، أحتاج فك وتركيب ونقل مطابخ بالدمام" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
         </div>
       </div>
     </div>
   </section>
-
-  <IdentityCard />
   <FloatingCTA />
   <Footer slot="footer" />
 </Layout>
@@ -295,13 +291,13 @@ const faqSchema = {
 .sym-card { text-align: start; }
 .sym-icon { font-size: 2rem; margin-bottom: .75rem; display: block; }
 .sym-card h3 { color: var(--color-secondary); font-size: 1.1rem; margin-bottom: .6rem; }
-[data-theme="dark"] .sym-card h3 { color: var(--color-accent); }
+:global([data-theme="dark"]) .sym-card h3 { color: var(--color-accent); }
 .sym-card p { color: var(--text-secondary); line-height: 1.75; font-size: .95rem; }
 
 .step-card { position: relative; padding-top: 2.5rem; }
 .step-num { position: absolute; top: 1rem; inset-inline-start: 1.2rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
 .step-card h3 { font-size: 1.02rem; margin-bottom: .55rem; color: var(--color-secondary); }
-[data-theme="dark"] .step-card h3 { color: var(--color-accent); }
+:global([data-theme="dark"]) .step-card h3 { color: var(--color-accent); }
 .step-card p { color: var(--text-secondary); line-height: 1.7; font-size: .93rem; }
 
 .split { align-items: center; gap: 2.5rem; }
@@ -312,20 +308,16 @@ const faqSchema = {
 
 .faq-list { max-width: 860px; margin: 0 auto; }
 .faq-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius); margin-bottom: .9rem; overflow: hidden; }
-.faq-q { width: 100%; text-align: start; background: none; border: 0; padding: 1.15rem 1.3rem; font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--text-primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.faq-q::after { content: "+"; font-size: 1.4rem; color: var(--color-primary); flex-shrink: 0; transition: transform .3s; }
-.faq-item.open .faq-q::after { transform: rotate(45deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-.faq-item.open .faq-a { max-height: 500px; }
+.faq-q { padding: 1.1rem 1.3rem .4rem; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
 .faq-a p { padding: 0 1.3rem 1.2rem; color: var(--text-secondary); line-height: 1.85; margin: 0; }
 
 .other-services { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 .other-services a { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); padding: .7rem 1.3rem; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: .92rem; transition: var(--transition); }
-.other-services a:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); transform: translateY(-2px); }
+.other-services a:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
 
 .cta-box { background: var(--bg-section-alt); border-radius: var(--border-radius-xl); padding: 3rem 2rem; text-align: center; border: 1px solid var(--border-color); }
 .cta-box h2 { font-size: 1.7rem; margin-bottom: .8rem; color: var(--color-secondary); }
-[data-theme="dark"] .cta-box h2 { color: var(--color-accent); }
+:global([data-theme="dark"]) .cta-box h2 { color: var(--color-accent); }
 .cta-box p { color: var(--text-secondary); margin-bottom: 1.6rem; line-height: 1.7; }
 .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
@@ -334,14 +326,3 @@ const faqSchema = {
 }
 </style>
 
-<script>
-  document.querySelectorAll('.faq-q').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const open = item.classList.contains('open');
-      item.parentElement.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
-      if (!open) item.classList.add('open');
-      btn.setAttribute('aria-expanded', String(!open));
-    });
-  });
-</script>

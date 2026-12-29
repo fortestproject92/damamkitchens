@@ -139,8 +139,6 @@ const navLinks = [
   inset-inline: 0;
   z-index: 1000;
   background: var(--bg-header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
   transition: var(--transition);
   height: var(--header-height);
@@ -177,11 +175,11 @@ const navLinks = [
   display: none;
 }
 
-[data-theme="dark"] .logo-light {
+:global([data-theme="dark"]) .logo-light {
   display: none;
 }
 
-[data-theme="dark"] .logo-dark {
+:global([data-theme="dark"]) .logo-dark {
   display: block;
 }
 
@@ -265,7 +263,6 @@ const navLinks = [
 
 #mobile-menu.open {
   display: block;
-  animation: fadeInUp 0.2s ease;
 }
 
 #mobile-menu ul {

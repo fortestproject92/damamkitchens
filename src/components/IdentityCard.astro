@@ -5,16 +5,15 @@
   <div class="identity-card glass">
     <div class="card-chip"></div>
     <div class="card-brand">
-      <img src="/img/logo-mark-120.jpg" alt="شعار صيانه مطابخ الدمام" class="card-logo" width="120" height="120" loading="lazy" />
-      <span class="card-verified">✓ موثق رسمي</span>
+      <img src="/img/logo-mark-120.jpg" alt="شعار صيانة مطابخ الدمام" class="card-logo" width="120" height="120" loading="lazy" />
     </div>
     
     <div class="card-details">
-      <h3 class="card-title" data-ar="صيانه مطابخ وإصلاح مفصلات في الدمام" data-en="Kitchen Maintenance & Hinge Repair in Dammam">
-        صيانه مطابخ وإصلاح مفصلات في الدمام
+      <h3 class="card-title" data-ar="فني مطابخ الدمام" data-en="Kitchen Maintenance & Hinge Repair in Dammam">
+        فني مطابخ الدمام
       </h3>
-      <p class="card-subtitle" data-ar="فني معتمد - خدمات احترافية بالدمام والشرقية" data-en="Certified Technician - Professional Services in Dammam & EP">
-        فني معتمد - خدمات احترافية بالدمام والشرقية
+      <p class="card-subtitle" data-ar="صيانة وفك وتركيب المطابخ" data-en="Kitchen repair and installation">
+        صيانة وفك وتركيب المطابخ
       </p>
       
       <div class="card-info-list">
@@ -55,7 +54,7 @@
     var copyBtn = document.getElementById('copy-card-btn');
     if (copyBtn) {
       copyBtn.addEventListener('click', function() {
-        var textToCopy = "صيانه مطابخ وإصلاح مفصلات في الدمام\nالموقع: https://www.damamkitchens.com\nرقم التواصل: 0552854516\nساعات العمل: 7:00 ص - 2:00 بعد منتصف الليل";
+        var textToCopy = "فني مطابخ الدمام\nالموقع: https://damamkitchens.com\nرقم التواصل: 0552854516\nساعات العمل: 7:00 ص - 2:00 بعد منتصف الليل";
         navigator.clipboard.writeText(textToCopy).then(function() {
           var label = document.getElementById('copy-btn-text');
           if (label) {
@@ -75,7 +74,6 @@
 .identity-card-wrapper {
   max-width: 540px;
   margin: 0 auto;
-  perspective: 1000px;
 }
 
 .identity-card {
@@ -91,7 +89,6 @@
 }
 
 .identity-card:hover {
-  transform: translateY(-6px) rotateX(2deg);
   box-shadow: 0 24px 60px rgba(181, 102, 26, 0.4);
 }
 
@@ -119,16 +116,6 @@
   width: auto;
   object-fit: contain;
   filter: brightness(0) invert(1);
-}
-
-.card-verified {
-  font-size: 0.75rem;
-  background: rgba(232, 184, 75, 0.25);
-  color: #f9df88;
-  border: 1px solid #E8B84B;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-weight: 700;
 }
 
 .card-title {

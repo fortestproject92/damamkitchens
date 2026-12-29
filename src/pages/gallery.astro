@@ -6,144 +6,122 @@ import FloatingCTA from '../components/FloatingCTA.astro';
 
 const projects = [
   {
-    image: "/img/kitchen-project-07-900.jpg",
-    titleAr: "استبدال وتحديث مفصلات مطبخ هيدروليك كاملة",
-    titleEn: "Full Soft-Close Hydraulic Hinge Upgrade",
-    locationAr: "حي الشاطئ، الدمام",
-    locationEn: "Al Shatea, Dammam",
-    descAr: "تم فك 24 مفصلة قديمة تالفة واستبدالها بمفصلات هيدروليك ناعمة مع ضبط الفواصل هندسياً لتغلق بسلاسة وهدوء.",
-    descEn: "Replaced 24 worn-out hinges with soft-close hydraulic units and re-aligned all door gaps seamlessly.",
-    tagAr: "مفصلات هيدروليك",
-    tagEn: "Hydraulic Hinges"
-  },
-  {
-    image: "/img/kitchen-project-08-900.jpg",
-    titleAr: "إصلاح وتغيير سحابات أدراج ثقيلة رولمان بلي",
-    titleEn: "Heavy-Duty Ball-Bearing Drawer Slides",
-    locationAr: "حي الحزام الذهبي، الخبر",
-    locationEn: "Golden Belt, Khobar",
-    descAr: "معالجة خروج الأدراج عن مسارها وتغيير السكك التالفة بسكك سحب كامل تتحمل أواني الطبخ الثقيلة بسلاسة.",
-    descEn: "Fixed derailed drawers and installed full-extension heavy-duty rails for heavy cookware.",
-    tagAr: "سحابات وأدراج",
-    tagEn: "Drawer Slides"
-  },
-  {
-    image: "/img/kitchen-project-09-900.jpg",
-    titleAr: "وزن وضبط أبواب مطبخ ألمنيوم متداخلة",
-    titleEn: "Aluminum Kitchen Cabinet Door Alignment",
-    locationAr: "حي الفيصلية، الدمام",
-    locationEn: "Al Faisaliyah, Dammam",
-    descAr: "إعادة ضبط زوايا ومسافات الأبواب العلوية والسفلية بعد حدوث هبوط أدى إلى احتكاك الأبواب وصعوبة غلقها.",
-    descEn: "Precision re-alignment of top and bottom doors eliminating door rubbing and misalignment.",
-    tagAr: "وزن أبواب",
-    tagEn: "Door Alignment"
-  },
-  {
-    image: "/img/kitchen-project-10-900.jpg",
-    titleAr: "معالجة تلف الرطوبة وتدعيم قاعدة كابينة المجلى",
-    titleEn: "Under-Sink Water Damage Repair & Reinforcement",
-    locationAr: "حي الدانة، الظهران",
-    locationEn: "Al Danah, Dhahran",
-    descAr: "تركيب ألواح ألمنيوم معزولة مضادة للمياه، وتدعيم القوائم الهابطة وتثبيت عوازل سيليكون مانعة للتسرب.",
-    descEn: "Installed water-resistant composite boards and reinforced base legs with anti-mold silicone sealing.",
-    tagAr: "صيانة عامة",
-    tagEn: "General Repair"
-  },
-  {
-    image: "/img/kitchen-project-11-900.jpg",
-    titleAr: "تدعيم رفوف خزائن التخزين الداخلية بأوزان ثقيلة",
-    titleEn: "Heavy-Load Pantry Shelf Reinforcement",
-    locationAr: "حي المزروعية، الدمام",
-    locationEn: "Al Mazrouiyah, Dammam",
-    descAr: "تثبيت زوايا حديدية مدعمة لكل رف لمنع التقوس والكسر مع تأمين مسامير صلبة داخل الجدران.",
-    descEn: "Installed heavy-gauge angle steel supports preventing shelf warping under high weights.",
-    tagAr: "تدعيم رفوف",
-    tagEn: "Shelves"
-  },
-  {
-    image: "/img/kitchen-project-12-900.jpg",
-    titleAr: "تجديد شامل لمطبخ خشبي مع تغيير المقابض",
-    titleEn: "Comprehensive Wood Kitchen Refresh & Handle Update",
-    locationAr: "حي الجلوية، الدمام",
-    locationEn: "Al Jalawiyah, Dammam",
-    descAr: "صيانة وتزييت كافة المفصلات، وزن الفواصل، وتركيب مقابض مودرن أعطت المطبخ مظهراً جديداً وأنيقاً.",
-    descEn: "Lubricated all hinges, adjusted lines, and mounted sleek modern handles for a renewed appearance.",
-    tagAr: "تجديد شامل",
-    tagEn: "Full Refresh"
-  },
-  {
-    image: "/img/kitchen-project-13-900.jpg",
-    titleAr: "تركيب وصيانة مطابخ عصرية بالدمام",
-    titleEn: "Modern Kitchen Assembly & Service",
-    locationAr: "حي طيبة، الدمام",
-    locationEn: "Tayba, Dammam",
-    descAr: "تثبيت كامل الكبائن وضبط الأجهزة المدمجة بدقة هندسية عالية لضمان التوازن والاستقرار.",
-    descEn: "Full cabinet mounting and built-in appliances adjustment with precise balance.",
-    tagAr: "تركيب وصيانة",
+    photo: "kitchen-work-11",
+    titleAr: "مطبخ رمادي بخزائن على كامل الجدار",
+    titleEn: "Grey kitchen with full-wall cabinets",
+    descAr: "خزائن علوية وسفلية بمقابض سوداء، وسطح أبيض طويل بفتحة حوض، ودواليب تخزين طويلة في الزاوية.",
+    descEn: "Upper and lower cabinets with black handles, a long white countertop with a sink cut-out, and tall corner storage.",
+    tagAr: "تركيب",
     tagEn: "Installation"
   },
   {
-    image: "/img/kitchen-project-14-900.jpg",
-    titleAr: "إصلاح قواطع وأبواب سحاب زجاجية",
-    titleEn: "Glass Sliding Door & Frame Repair",
-    locationAr: "حي العقربية، الخبر",
-    locationEn: "Al Aqrabiyah, Khobar",
-    descAr: "استبدال عجلات الانزلاق السفلية وتعديل المجرى العلوي للأبواب الزجاجية لتعمل بخفة وأمان.",
-    descEn: "Replaced bottom sliding rollers and re-tracked upper rails for light and secure movement.",
-    tagAr: "أبواب زجاج",
-    tagEn: "Glass Doors"
+    photo: "kitchen-work-08",
+    titleAr: "فرن وميكروويف مدمجان داخل الدولاب",
+    titleEn: "Built-in oven and microwave tower",
+    descAr: "عمود بفرن وميكروويف مدمجين بجانب دواليب رمادية وسطح رخام فاتح.",
+    descEn: "A tower with a built-in oven and microwave beside grey cabinets and a light marble top.",
+    tagAr: "أجهزة مدمجة",
+    tagEn: "Built-in"
   },
   {
-    image: "/img/kitchen-project-15-900.jpg",
-    titleAr: "معالجة هبوط كبائن المطبخ العلوية وتثبيتها",
-    titleEn: "Upper Cabinet Sagging Fix & Anchoring",
-    locationAr: "حي النور، الدمام",
-    locationEn: "Al Noor, Dammam",
-    descAr: "تدعيم نقاط التثبيت الجدارية ببراغي صلبة ومثبتات خرسانية خاصة تمنع السقوط تماماً.",
-    descEn: "Reinforced wall anchoring points with heavy concrete expansion bolts eliminating sag risks.",
-    tagAr: "تدعيم وتثبيت",
-    tagEn: "Anchoring"
+    photo: "kitchen-work-05",
+    titleAr: "مطبخ أبيض بسطح رخام ومقابض ذهبية",
+    titleEn: "White kitchen with marble top and gold handles",
+    descAr: "خزائن علوية بأبواب زجاجية، وأدراج بمقابض ذهبية، وحوض تحت النافذة.",
+    descEn: "Glass-door upper cabinets, drawers with gold handles, and a sink under the window.",
+    tagAr: "رخام",
+    tagEn: "Marble"
   },
   {
-    image: "/img/kitchen-project-16-900.jpg",
-    titleAr: "صيانة ووزن أبواب المطابخ الخشبية الكلاسيكية",
-    titleEn: "Classic Wood Cabinet Door Alignment",
-    locationAr: "حي الفاخرية، الدمام",
-    locationEn: "Al Fakhriyah, Dammam",
-    descAr: "إعادة وزن وضبط الفواصل ومفصلات الأبواب الخشبية القديمة لتعود وتغلق بإحكام وتناسق تام.",
-    descEn: "Re-aligning hinges and gaps on classic solid wood cabinets for seamless flush closure.",
-    tagAr: "وزن خشب",
-    tagEn: "Wood Alignment"
+    photo: "kitchen-work-12",
+    titleAr: "مطبخ زاوية بمكان مجهز للفرن",
+    titleEn: "Corner kitchen with a ready oven opening",
+    descAr: "دواليب رمادية على جدارين مع فتحة للفرن المدمج وأدراج واسعة أسفل السطح.",
+    descEn: "Grey cabinets on two walls with an opening for a built-in oven and wide drawers.",
+    tagAr: "تركيب",
+    tagEn: "Installation"
   },
   {
-    image: "/img/kitchen-project-17-900.jpg",
-    titleAr: "تغيير سحابات أدراج البهارات والملاعق الداخلية",
-    titleEn: "Spice & Cutlery Inner Drawer Slide Repair",
-    locationAr: "حي الراكة، الخبر",
-    locationEn: "Al Rakah, Khobar",
-    descAr: "استبدال السكك القديمة العالقة بسكك دفع سلسة ومقاومة للصدأ مريحة في الاستخدام اليومي.",
-    descEn: "Swapped jammed drawer runners with high-efficiency rust-proof glide rails.",
-    tagAr: "سحابات أدراج",
-    tagEn: "Drawer Slides"
+    photo: "kitchen-work-07",
+    titleAr: "تركيب موقد وشفاط في مطبخ رمادي فاتح",
+    titleEn: "Hob and hood fitted in a light grey kitchen",
+    descAr: "موقد غاز مثبت في السطح وشفاط أسفل الخزائن العلوية، والصورة أثناء العمل.",
+    descEn: "Gas hob set in the countertop with a hood under the upper cabinets, photographed during the work.",
+    tagAr: "تركيب",
+    tagEn: "Installation"
+  },
+  {
+    photo: "kitchen-work-10",
+    titleAr: "دواليب بأبواب زجاجية ومقابض سوداء",
+    titleEn: "Glass-door cabinets with black handles",
+    descAr: "خزائن رمادية بأبواب زجاجية ومطبقية صحون، ودولاب تخزين طويل بجانبها.",
+    descEn: "Grey cabinets with glass doors and a dish rack, next to a tall storage unit.",
+    tagAr: "أبواب ومقابض",
+    tagEn: "Doors & handles"
+  },
+  {
+    photo: "kitchen-work-15",
+    titleAr: "وحدات مطبخ قبل تركيب السطح",
+    titleEn: "Kitchen units before the countertop",
+    descAr: "وحدات معلقة وأرضية بلون بيج مثبتة في مكانها، وتنتظر تركيب السطح.",
+    descEn: "Beige wall and base units fixed in place, waiting for the countertop.",
+    tagAr: "أثناء العمل",
+    tagEn: "In progress"
+  },
+  {
+    photo: "kitchen-work-09",
+    titleAr: "مطبخ أبيض على شكل زاوية",
+    titleEn: "White L-shaped kitchen",
+    descAr: "دواليب بيضاء بمقابض ذهبية، ورف مفتوح للميكروويف، وحوض تحت النافذة.",
+    descEn: "White cabinets with gold handles, an open microwave shelf, and a sink under the window.",
+    tagAr: "تركيب",
+    tagEn: "Installation"
+  },
+  {
+    photo: "kitchen-work-14",
+    titleAr: "تركيب شفاط فوق أدراج سفلية",
+    titleEn: "Hood fitted above base drawers",
+    descAr: "شفاط معلق بين خزانتين، وتحته أدراج بيضاء وفتحة موقد في السطح.",
+    descEn: "A hood mounted between two cabinets, above white drawers and a hob cut-out.",
+    tagAr: "أثناء العمل",
+    tagEn: "In progress"
+  },
+  {
+    photo: "kitchen-work-13",
+    titleAr: "خزائن علوية ومطبقية صحون",
+    titleEn: "Upper cabinets with a dish rack",
+    descAr: "رفوف مفتوحة بلون خشبي بين خزائن رمادية، ومطبقية صحون خلف أبواب زجاجية.",
+    descEn: "Open wood-tone shelves between grey cabinets, with a dish rack behind glass doors.",
+    tagAr: "خزائن",
+    tagEn: "Cabinets"
+  },
+  {
+    photo: "kitchen-work-06",
+    titleAr: "دولاب طويل بجانب ثلاجتين",
+    titleEn: "Tall cabinet beside two fridges",
+    descAr: "دواليب بيضاء بارتفاع كامل تترك مكانًا محددًا لثلاجتين متجاورتين.",
+    descEn: "Full-height white cabinets leaving a set space for two side-by-side fridges.",
+    tagAr: "تخزين",
+    tagEn: "Storage"
   }
 ];
 ---
 
 <Layout
-  title="معرض أعمالنا ونماذج الصيانة | صيانة مطابخ الدمام"
-  description="شاهد بالصور نماذج حية من أعمالنا المنفذة في صيانة مطابخ الألمنيوم والخشب، تبديل المفصلات الهيدروليكية وإصلاح الأدراج في الدمام والخبر والمنطقة الشرقية."
+  title="معرض أعمالنا | صور مطابخ وتركيب ودواليب بالدمام"
+  description="صور من أعمالنا: تركيب دواليب ووحدات، أسطح رخام، أفران مدمجة وشفاطات. أرسل صورة مطبخك على واتساب 0552854516 لنخبرك بما يحتاجه."
   page="gallery"
-  ogImage="/img/smart-kitchen-project-dammam-1400.jpg"
+  ogImage="/img/kitchen-work-12-1400.jpg"
   ogImageWidth={1400}
-  ogImageHeight={788}
+  ogImageHeight={842}
 >
   <Header slot="header" />
 
-  <section class="page-hero" style="background-image: url('/img/smart-kitchen-project-dammam-1400.jpg');">
+  <section class="page-hero" style="background-image: url('/img/kitchen-work-12-900.webp');">
     <div class="container">
-      <h1 data-ar="معرض أعمال ونماذج الصيانة" data-en="Maintenance Portfolio & Project Gallery">معرض أعمال ونماذج الصيانة</h1>
-      <p data-ar="نماذج حقيقية من مشاريع وأعمال صيانة المطابخ وتغيير المفصلات التي نفذناها بنجاح لعملائنا الكرام في الدمام والشرقية." data-en="Real examples of kitchen repairs and hinge upgrades successfully delivered to our clients in Dammam and Eastern Province.">
-        نماذج حقيقية من مشاريع وأعمال صيانة المطابخ وتغيير المفصلات التي نفذناها بنجاح لعملائنا الكرام في الدمام والشرقية.
+      <h1 data-ar="معرض أعمالنا في المطابخ" data-en="Maintenance Portfolio & Project Gallery">معرض أعمالنا في المطابخ</h1>
+      <p data-ar="صور من أعمال المطابخ: دواليب، أسطح، أفران مدمجة وشفاطات. اختر ما يشبه طلبك وراسلنا على واتساب." data-en="Photos of kitchen work: cabinets, countertops, built-in ovens and hoods. Pick what looks like your request and message us.">
+        صور من أعمال المطابخ: دواليب، أسطح، أفران مدمجة وشفاطات. اختر ما يشبه طلبك وراسلنا على واتساب.
       </p>
     </div>
   </section>
@@ -157,32 +135,35 @@ const projects = [
         {projects.map((proj) => (
           <div class="card gallery-card">
             <div class="gallery-img-box">
-              <img
-                src={proj.image}
-                alt={proj.titleAr}
-                class="gallery-photo"
-                width="400"
-                height="300"
-                loading="lazy"
-              />
+              <picture>
+                <source type="image/webp" srcset={`/img/${proj.photo}-900.webp 900w, /img/${proj.photo}-600.webp 600w, /img/${proj.photo}-400.webp 400w`} sizes="(max-width: 768px) 92vw, 380px" />
+                <img
+                  src={`/img/${proj.photo}-600.jpg`}
+                  alt={proj.titleAr}
+                  class="gallery-photo"
+                  width="600"
+                  height="361"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <span class="gallery-badge" data-ar={proj.tagAr} data-en={proj.tagEn}>{proj.tagAr}</span>
             </div>
 
             <div class="gallery-body">
-              <span class="gallery-loc">📍 <span data-ar={proj.locationAr} data-en={proj.locationEn}>{proj.locationAr}</span></span>
               <h3 class="gallery-title" data-ar={proj.titleAr} data-en={proj.titleEn}>{proj.titleAr}</h3>
               <p class="gallery-desc" data-ar={proj.descAr} data-en={proj.descEn}>{proj.descAr}</p>
               
               <div class="gallery-card-action">
                 <a
-                  href={`https://wa.me/966552854516?text=${encodeURIComponent(`مرحباً، أرغب في تنفيذ صيانة مشابهة لعمل: ${proj.titleAr}`)}`}
+                  href={`https://wa.me/966552854516?text=${encodeURIComponent(`مرحباً، أرغب في عمل مشابه لصورة: ${proj.titleAr}`)}`}
                   class="btn btn-whatsapp gallery-btn"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="طلب عمل مشابه"
                 >
                   <span>💬</span>
-                  <span data-ar="طلب صيانة مماثلة" data-en="Request Similar Service">طلب صيانة مماثلة</span>
+                  <span data-ar="اطلب عملاً مشابهاً" data-en="Request Similar Work">اطلب عملاً مشابهاً</span>
                 </a>
               </div>
             </div>
@@ -193,8 +174,8 @@ const projects = [
       <!-- Bottom Trust Note -->
       <div class="gallery-note card">
         <h3 data-ar="هل يعاني مطبخك من أي مشكلة مشابهة؟" data-en="Is your kitchen suffering from a similar issue?">هل يعاني مطبخك من أي مشكلة مشابهة؟</h3>
-        <p data-ar="أرسل لنا صورة المشكلة على الواتساب وسيقوم الفني بتشخيصها فوراً وتحديد القطع المطلوبة لحلها في زيارة واحدة." data-en="Send us a photo of the problem on WhatsApp, and our technician will diagnose it and arrive with the exact parts.">
-          أرسل لنا صورة المشكلة على الواتساب وسيقوم الفني بتشخيصها فوراً وتحديد القطع المطلوبة لحلها في زيارة واحدة.
+        <p data-ar="أرسل صورة المشكلة على واتساب ونتفق على الموعد." data-en="Send a photo of the problem on WhatsApp and we will agree on a time.">
+          أرسل صورة المشكلة على واتساب ونتفق على الموعد.
         </p>
         <div class="gallery-note-actions">
           <a href="https://wa.me/966552854516?text=مرحباً، أود إرسال صورة عطل المطبخ للمعاينة" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
@@ -245,9 +226,6 @@ const projects = [
   transition: transform 0.4s ease;
 }
 
-.gallery-card:hover .gallery-photo {
-  transform: scale(1.06);
-}
 
 .gallery-badge {
   position: absolute;
@@ -269,13 +247,6 @@ const projects = [
   flex-grow: 1;
 }
 
-.gallery-loc {
-  font-size: 0.8rem;
-  color: var(--color-primary);
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
 .gallery-title {
   font-size: 1.15rem;
   color: var(--color-secondary);
@@ -283,7 +254,7 @@ const projects = [
   line-height: 1.4;
 }
 
-[data-theme="dark"] .gallery-title {
+:global([data-theme="dark"]) .gallery-title {
   color: var(--color-accent);
 }
 
@@ -316,7 +287,7 @@ const projects = [
   margin-bottom: 0.75rem;
 }
 
-[data-theme="dark"] .gallery-note h3 {
+:global([data-theme="dark"]) .gallery-note h3 {
   color: var(--color-accent);
 }
 
