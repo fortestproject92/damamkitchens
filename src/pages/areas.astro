@@ -36,6 +36,9 @@ const areas = [
     ]
   },
   {
+    href: "/areas/khobar/",
+    linkAr: "صيانة مطابخ بالخبر",
+    linkEn: "Kitchen repair in Khobar",
     cityAr: "مدينة الخبر والظهران",
     cityEn: "Khobar & Dhahran",
     descAr: "صيانة وفك وتركيب المطابخ في شقق وفلل الخبر والظهران.",
@@ -50,6 +53,9 @@ const areas = [
     ]
   },
   {
+    href: "/areas/qatif/",
+    linkAr: "صيانة وتركيب مطابخ بالقطيف",
+    linkEn: "Kitchen repair and installation in Qatif",
     cityAr: "محافظة القطيف وسيهات وعنك",
     cityEn: "Qatif, Saihat & Anak",
     descAr: "صيانة مطابخ الألمنيوم والخشب وتغيير المفصلات والسكك التالفة.",
@@ -155,6 +161,7 @@ const areas = [
             </div>
 
             <p class="area-desc" data-ar={area.descAr} data-en={area.descEn}>{area.descAr}</p>
+            {area.href && <a class="area-more" href={area.href} data-ar={area.linkAr} data-en={area.linkEn}>{area.linkAr}</a>}
 
             <div class="area-districts">
               <strong data-ar="من الأحياء التي نصل إليها:" data-en="Districts we reach include:">من الأحياء التي نصل إليها:</strong>
@@ -296,6 +303,19 @@ const areas = [
 }
 
 
+
+.area-more {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+:global([data-theme="dark"]) .area-more {
+  color: var(--color-accent);
+}
 
 .area-desc {
   color: var(--text-secondary);

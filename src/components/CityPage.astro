@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import FloatingCTA from './FloatingCTA.astro';
+import { google } from '../data/google';
+
+export interface Props {
+  slug: string;
+  city: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  photo: string;
+  photoAlt: string;
+  /** Shown on the page and reused for the FAQPage data, so the two always match. */
+  faqs: { q: string; a: string; link?: { href: string; text: string } }[];
+  districts: string[];
+}
+
+const { slug, city, title, description, h1, intro, photo, photoAlt, faqs, districts } = Astro.props;
+const siteUrl = 'https://damamkitchens.com';
+const url = `${siteUrl}/areas/${slug}/`;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": h1,
+  "serviceType": "صيانة وفك وتركيب مطابخ",
+  "description": description,
+  "areaServed": { "@type": "City", "name": city },
+  "provider": { "@type": "HomeAndConstructionBusiness", "@id": `${siteUrl}/#business`, "name": google.name, "telephone": "+966552854516", "url": siteUrl },
+  "url": url
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": `${siteUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": "مناطق الخدمة", "item": `${siteUrl}/areas/` },
+    { "@type": "ListItem", "position": 3, "name": city, "item": url }
+  ]
+};
+const waLink = `https://wa.me/966552854516?text=${encodeURIComponent(`مرحباً، أحتاج فني مطابخ في ${city}`)}`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  page="areas"
+  ogImage={`/img/${photo}-1400.jpg`}
+  ogImageWidth={1400}
+  ogImageHeight={842}
+  faqs={faqs.map(({ q, a }) => ({ q, a }))}
+>
+  <Header slot="header" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <section class="page-hero" style={`background-image: url('/img/${photo}-900.webp');`}>
+    <div class="container">
+      <nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a> / <a href="/areas/">مناطق الخدمة</a> / <span>{city}</span></nav>
+      <h1>{h1}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container city-grid">
+      <div>
+        {faqs.map((f) => (
+          <article class="qa">
+            <h2>{f.q}</h2>
+            <p>{f.a}</p>
+            {f.link && <a href={f.link.href}>{f.link.text}</a>}
+          </article>
+        ))}
+      </div>
+
+      <aside>
+        <picture>
+          <source type="image/webp" srcset={`/img/${photo}-900.webp 900w, /img/${photo}-600.webp 600w, /img/${photo}-400.webp 400w`} sizes="(max-width: 900px) 92vw, 400px" />
+          <img src={`/img/${photo}-900.jpg`} alt={photoAlt} width="900" height="541" loading="lazy" decoding="async" />
+        </picture>
+        <h2>{`أين نصل في ${city}؟`}</h2>
+        <p>{districts.join('، ')}.</p>
+        <div class="city-actions">
+          <a href={waLink} class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">أرسل صورة العطل</a>
+          <a href="tel:+966552854516" class="btn btn-outline">اتصل 0552854516</a>
+        </div>
+        <p><a href="/testimonials/">{`${google.rating} من ${google.count} تقييمًا على خرائط جوجل`}</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <FloatingCTA />
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+.crumbs { font-size: .875rem; color: rgba(255,255,255,.75); margin-bottom: 1rem; }
+.crumbs a { color: rgba(255,255,255,.9); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs span { color: #fff; font-weight: 700; }
+
+.city-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3.5rem; align-items: start; }
+.city-grid h2 { font-size: 1.3rem; color: var(--color-secondary); margin-bottom: .4rem; }
+:global([data-theme="dark"]) .city-grid h2 { color: var(--color-accent); }
+.city-grid p { color: var(--text-secondary); line-height: 1.9; }
+.qa { padding: 0 0 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); }
+.qa a, aside p a { display: inline-block; margin-top: .4rem; font-weight: 700; color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: .3em; }
+:global([data-theme="dark"]) .qa a, :global([data-theme="dark"]) aside p a { color: var(--color-accent); }
+
+aside img { width: 100%; height: auto; border-radius: var(--border-radius-lg); margin-bottom: 1.5rem; }
+.city-actions { display: flex; flex-direction: column; gap: .75rem; margin: 1.5rem 0 1rem; }
+.city-actions .btn { justify-content: center; }
+
+@media (max-width: 900px) { .city-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+@media (max-width: 768px) { .city-grid h2, .city-grid p { text-align: start; } }
+</style>
